@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KantinLens AI - Nota & Stok Kantin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Floating Minimal Pill Header (Taste Skill style) -->
+  <header class="floating-nav-wrap">
+    <div class="floating-nav">
+      <a class="brand" href="#scan" onclick="return false;">
+        <svg class="brand-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0F6248" />
+          <path d="M9 8.5H23V23.5L20 21.5L17.5 23.5L16 21.5L14.5 23.5L12 21.5L9 23.5V8.5Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M12.5 13H19.5M12.5 16.5H17" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">KantinLens</span>
+      </a>
+
+      <nav class="nav-pills" role="tablist" aria-label="Menu utama">
+        <button class="nav-pill is-active" data-tab="scan" role="tab" aria-selected="true">Pindai</button>
+        <button class="nav-pill" data-tab="analytics" role="tab" aria-selected="false">Analitik</button>
+        <button class="nav-pill" data-tab="planner" role="tab" aria-selected="false">Rencana</button>
+        <button class="nav-pill" data-tab="benchmarks" role="tab" aria-selected="false">Model</button>
+      </nav>
+
+      <div class="nav-meta">
+        <span class="session-pill" id="ledgerCounterPill">0 nota</span>
+        <button class="icon-btn" id="btnResetDemo" type="button" title="Reset sesi demo" aria-label="Reset sesi demo">
+          <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+            <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.67L4.5 7.75M4.5 4.25v3.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- =========================================================
+         TAB 1: PINDAI NOTA (Hero Stage + Struk Kiri + Hasil Kanan = 3 Fokus)
+         ========================================================= -->
+    <section id="tab-scan" class="tab-panel is-active">
+      <!-- Fokus 1: Visual Hero Strip -->
+      <div class="visual-hero hero-canteen-bg">
+        <div class="hero-copy">
+          <h1>Pindai Nota Kantin</h1>
+          <p class="hero-fact">Tanpa kasir POS - otomatis baca stok, harga, dan gizi</p>
+        </div>
+        <div class="segmented-pills" role="group" aria-label="Metode input">
+          <button class="seg-btn is-active" data-input-mode="sample" type="button">Contoh</button>
+          <button class="seg-btn" data-input-mode="text" type="button">Teks</button>
+          <button class="seg-btn" data-input-mode="image" type="button">Foto</button>
+        </div>
+      </div>
+
+      <!-- Fokus 2 & 3: Grid 2 Kolom Ramping -->
+      <div class="split-canvas">
+        <!-- Fokus 2: Meja Struk -->
+        <div class="surface receipt-card receipt-photo-accent">
+          <div id="inputModeSample" class="input-mode-pane">
+            <select id="sampleSelect" class="clean-select" aria-label="Pilih skenario nota"></select>
+            <div class="slip-frame">
+              <div class="thermal-slip">
+                <div class="slip-head">
+                  <strong id="slipMerchant">TOKO SUMBER PANGAN</strong>
+                  <span id="slipDate">2026-10-12</span>
+                </div>
+                <div class="slip-dash"></div>
+                <div id="slipLines" class="slip-lines"></div>
+                <div class="slip-dash"></div>
+                <div class="slip-total">
+                  <span>TOTAL</span>
+                  <strong id="slipTotal">Rp0</strong>
+                </div>
+              </div>
+              <div class="slip-footer-links">
+                <a id="downloadReceiptPng" href="#" download class="minimal-link">Unduh PNG</a>
+                <button type="button" id="togglePngPreviewBtn" class="minimal-link-btn">Lihat Foto</button>
+              </div>
+              <div id="pngPreviewBox" class="png-preview" hidden>
+                <img id="samplePngImg" alt="Pratinjau foto struk belanja" />
+              </div>
+            </div>
+          </div>
+
+          <div id="inputModeText" class="input-mode-pane" hidden>
+            <div class="mini-row-2">
+              <input id="manualMerchant" class="clean-input" type="text" value="TOKO GROSIR HARAPAN" aria-label="Nama toko" />
+              <input id="manualDate" class="clean-input" type="date" value="2026-11-24" aria-label="Tanggal" />
+            </div>
+            <textarea id="manualRawText" class="clean-input mono-area" rows="8" aria-label="Teks baris nota">BRS PNDN WNG 5KG 3 KRNG @72500
+TLR AYM NGR 2 RAK 30PCS @64500
+MNYK GRG BIMOLI 2L 4 PCH @35500
+CHTZS JGNG BKR 11G 1 DUS 40PCS @68000
+SSU UHT ULTRA MILK 250ML 1 DUS 24PCS @136000
+BARANG ?KABUR? 1 PAK @25000</textarea>
+          </div>
+
+          <div id="inputModeImage" class="input-mode-pane" hidden>
+            <label class="photo-drop" for="imageFileInput">
+              <svg viewBox="0 0 36 36" fill="none" width="36" height="36" aria-hidden="true">
+                <rect x="4" y="6" width="28" height="24" rx="5" stroke="#0F6248" stroke-width="2" />
+                <circle cx="13" cy="14.5" r="2.5" fill="#0F6248" />
+                <path d="M6 25l6.5-6 4.5 4 5-5.5 8 7.5" stroke="#0F6248" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="drop-title" id="uploadFileStatus">Pilih foto PNG / JPG nota</span>
+              <input id="imageFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="useVisionApiCheck" />
+              <span id="visionApiStatusLabel">Simulasi OCR lokal aktif</span>
+            </label>
+          </div>
+
+          <div class="btn-pair">
+            <button id="btnScanReceipt" class="btn-solid" type="button">
+              <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2M13 3h2a2 2 0 0 1 2 2v2M17 13v2a2 2 0 0 1-2 2h-2M7 17H5a2 2 0 0 1-2-2v-2M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              Pindai Nota
+            </button>
+            <button id="btnTestDuplicate" class="btn-ghost" type="button">
+              <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
+                <path d="M10 2.5l6 2.5v4.5c0 3.7-2.6 6.8-6 8-3.4-1.2-6-4.3-6-8V5l6-2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              Uji Nota Ganda
+            </button>
+          </div>
+
+          <div id="scanFeedbackBanner" class="status-toast" hidden></div>
+        </div>
+
+        <!-- Fokus 3: Hasil Ringkas + Tabel Bersih -->
+        <div class="surface results-card">
+          <div id="scanEmptyState" class="visual-empty">
+            <img src="/assets/receipt-stage.jpg" alt="Ilustrasi meja nota kulakan" class="empty-art" />
+            <div class="empty-caption">
+              <h3>Siap Membaca Struk</h3>
+              <p>Tekan Pindai Nota untuk melihat konversi kg/L/pcs, label gizi AI, dan deteksi anomali.</p>
+            </div>
+          </div>
+
+          <div id="scanActiveView" hidden>
+            <!-- Maksimal 3 Metrik Utama -->
+            <div class="tri-metrics">
+              <div class="metric-tile">
+                <div class="tile-icon tile-green">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true">
+                    <path d="M12 20c4.5-2.5 7-6.5 7-11-3.5 0-5.8 1.4-7 3.5C10.8 10.4 8.5 9 5 9c0 4.5 2.5 8.5 7 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="tile-label">Kantin Sehat</span>
+                  <strong id="ksScoreVal">0%</strong>
+                </div>
+              </div>
+              <div class="metric-tile">
+                <div class="tile-icon tile-blue">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true">
+                    <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="tile-label">Total Nota</span>
+                  <strong id="scanTotalVal">Rp0</strong>
+                </div>
+              </div>
+              <div class="metric-tile">
+                <div class="tile-icon tile-signal" id="anomalyIconWrap">
+                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true">
+                    <path d="M12 4l8 14H4L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M12 10v4M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="tile-label">Temuan AI</span>
+                  <strong id="scanAlertCountVal">0 alert</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Strip Peringatan 1-Baris -->
+            <div id="scanAlertsGrid" class="compact-alerts" hidden></div>
+
+            <!-- Tabel 4 Kolom Ringkas -->
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Satuan Baku</th>
+                    <th>Harga/Unit</th>
+                    <th>Klasifikasi AI</th>
+                  </tr>
+                </thead>
+                <tbody id="scanItemsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: ANALITIK (3 Kartu Bahan Pokok + Grafik 12 Bln + Tabel SKU)
+         ========================================================= -->
+    <section id="tab-analytics" class="tab-panel" hidden>
+      <!-- Fokus 1: 3 Kartu Visual Bahan Pokok -->
+      <div class="tri-metrics hero-staples" id="stapleKpiGrid"></div>
+
+      <!-- Fokus 2: Grafik Kalender 12 Bulan berlatar Glass Stage -->
+      <div class="surface chart-stage">
+        <div class="chart-top">
+          <div>
+            <h2>Pola Belanja vs Hari Sekolah (12 Bulan)</h2>
+            <p id="busyQuietSummary" class="sub-line">-</p>
+          </div>
+          <div class="chart-badges">
+            <span class="dot-tag"><i class="c-dot c-emerald"></i> Belanja (Rp Juta)</span>
+            <span class="dot-tag"><i class="c-dot c-blue"></i> Hari Masuk</span>
+            <span class="dot-tag"><i class="c-dot c-red"></i> Pra-Libur</span>
+          </div>
+        </div>
+        <canvas id="calendarChartCanvas" width="960" height="260" aria-label="Grafik 12 bulan"></canvas>
+      </div>
+
+      <!-- Fokus 3: Tabel Status HMM SKU -->
+      <div class="surface">
+        <div class="chart-top">
+          <h3>Pergerakan Barang (HMM Viterbi)</h3>
+          <div id="hmmStateSummary" class="inline-badges"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Status</th>
+                <th>Jalur 12 Bulan</th>
+                <th>Ramalan (95% PI)</th>
+                <th>Risiko Stok / Basi</th>
+              </tr>
+            </thead>
+            <tbody id="skuAnalyticsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: RENCANA BELANJA (Kontrol + 3 Jalur Solusi + Detail)
+         ========================================================= -->
+    <section id="tab-planner" class="tab-panel" hidden>
+      <!-- Fokus 1: Bilah Skenario & Aturan FOL -->
+      <div class="visual-hero glass-stage-bg controls-hero">
+        <div class="controls-bar">
+          <div class="slider-item">
+            <label for="sliderBudget">Anggaran <strong id="budgetValueLabel">Rp13.500.000</strong></label>
+            <input id="sliderBudget" type="range" min="4000000" max="15000000" step="250000" value="13500000" />
+          </div>
+          <div class="slider-item">
+            <label for="sliderHoliday">Jelang Libur <strong id="holidayValueLabel">18 hari</strong></label>
+            <input id="sliderHoliday" type="range" min="3" max="30" step="1" value="18" />
+          </div>
+          <div class="slider-item">
+            <label for="sliderActiveDays">Hari Aktif <strong id="activeDaysValueLabel">22 hari</strong></label>
+            <input id="sliderActiveDays" type="range" min="5" max="24" step="1" value="22" />
+          </div>
+          <div class="segmented-pills">
+            <button class="seg-btn is-active" id="presetPeakMonthBtn" type="button">Bulan Penuh</button>
+            <button class="seg-btn" id="presetPreHolidayBtn" type="button">Pra-Libur</button>
+          </div>
+        </div>
+        <div id="folPillsRow" class="fol-pills-row"></div>
+        <div id="folDetailDrawer" class="fol-drawer" hidden></div>
+      </div>
+
+      <!-- Fokus 2: 3 Kartu Jalur Beam Search -->
+      <div id="threePathsGrid" class="tri-paths"></div>
+
+      <!-- Fokus 3: Tabel Pengadaan Terpilih + Bundling -->
+      <div class="surface">
+        <div class="chart-top">
+          <div>
+            <h3 id="selectedPathTitle">Daftar Belanja</h3>
+            <p id="baselineStrip" class="sub-line">-</p>
+          </div>
+          <div id="clearanceBundlesList" class="inline-badges"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Pengali</th>
+                <th>Kuantitas</th>
+                <th>Vendor Optimal</th>
+                <th>Biaya</th>
+                <th>Aturan</th>
+              </tr>
+            </thead>
+            <tbody id="selectedPathTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: UJI MODEL (3 Kartu Skor + Tabel & Matriks)
+         ========================================================= -->
+    <section id="tab-benchmarks" class="tab-panel" hidden>
+      <!-- Fokus 1: 3 Kartu Skor Utama -->
+      <div class="tri-metrics" id="benchHeadlineGrid"></div>
+
+      <!-- Fokus 2: Split Klasifikasi & Peramalan -->
+      <div class="split-equal">
+        <div class="surface">
+          <div class="chart-top">
+            <h3>5-Fold CV Klasifikasi</h3>
+            <select id="cvTargetSelect" class="clean-select compact" aria-label="Pilih target evaluasi">
+              <option value="category">Kategori Barang</option>
+              <option value="shelf_life">Masa Simpan</option>
+              <option value="nutrition">Profil Gizi</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Acc</th>
+                  <th>Prec</th>
+                  <th>Recall</th>
+                  <th>Macro-F1</th>
+                </tr>
+              </thead>
+              <tbody id="cvMetricsTbody"></tbody>
+            </table>
+          </div>
+          <div id="confusionMatrixBox" class="cm-wrap"></div>
+        </div>
+
+        <div class="surface">
+          <h3>Peramalan & Optimasi vs Baseline</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Model Peramalan</th>
+                  <th>RMSE</th>
+                  <th>MAE</th>
+                  <th>MAPE</th>
+                  <th>95% CI</th>
+                </tr>
+              </thead>
+              <tbody id="tsMetricsTbody"></tbody>
+            </table>
+          </div>
+          <div class="table-wrap mt-sm">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Beam Search</th>
+                  <th>Hemat</th>
+                  <th>Tekan Waste</th>
+                  <th>Sehat</th>
+                  <th>Latensi</th>
+                </tr>
+              </thead>
+              <tbody id="plannerBenchTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fokus 3: Ringkas Peta Modul (Opsional Terbuka) -->
+      <div class="surface compact-footer-card">
+        <div class="chart-top" style="margin-bottom: 0;">
+          <span class="sub-line">Arsitektur 5 modul Python siap presentasi tim (OCR, NLP, NB/SVM, HMM+Bayes, FOL+Beam Search)</span>
+          <button type="button" id="toggleCodeMapBtn" class="btn-ghost compact-btn">Lihat Peta Modul</button>
+        </div>
+        <div id="codeMapDrawer" class="code-grid" hidden>
+          <div class="code-chip"><strong>src/ocr_client.py</strong><span>dHash 64-bit, SHA-256 checksum, OCR parser</span></div>
+          <div class="code-chip"><strong>src/nlp_normalizer.py</strong><span>Regex singkatan, satuan kg/L/pcs, shrinkflation, Z-score</span></div>
+          <div class="code-chip"><strong>src/ml_classifier.py</strong><span>TF-IDF + Naive Bayes & Linear SVM (NumPy), 5-fold CV</span></div>
+          <div class="code-chip"><strong>src/hmm_forecaster.py + kb_planner.py</strong><span>HMM Forward-Viterbi, Bayesian Risk, FOL, Beam Search B=16</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "NOTA-01",
+    "title": "Nota Kulakan Harian Bahan Mentah (Toko Sumber Pangan)",
+    "description": "Nota campur beras, telur, minyak goreng, terigu, dan sayur untuk operasional masak kantin.",
+    "merchant": "TOKO SUMBER PANGAN",
+    "date": "2026-10-12",
+    "lines": [
+      {"raw_text": "BRS PNDN WNG 5KG 4 KRNG @72500", "line_total": 290000, "ocr_confidence": 0.96},
+      {"raw_text": "TLR AYM NGR 1 RAK 30PCS @54000", "line_total": 54000, "ocr_confidence": 0.91},
+      {"raw_text": "MNYK GRG BIMOLI 2L 4 PCH @35500", "line_total": 142000, "ocr_confidence": 0.95},
+      {"raw_text": "TPG TRG SEGITIGA 1KG 6 PK @13500", "line_total": 81000, "ocr_confidence": 0.89},
+      {"raw_text": "SYR SAWI WORTEL 3KG @14000", "line_total": 42000, "ocr_confidence": 0.82},
+      {"raw_text": "RTI GANDUM SARI ROTI 6 BKS @18500", "line_total": 111000, "ocr_confidence": 0.93}
+    ]
+  },
+  {
+    "id": "NOTA-02",
+    "title": "Nota Grosir Jajanan & Minuman (Grosir Snack Makmur)",
+    "description": "Nota kulakan snack pabrik (Cheetos, Lays, Beng-Beng, Yupi) serta air mineral dan susu UHT.",
+    "merchant": "GROSIR SNACK MAKMUR",
+    "date": "2026-10-14",
+    "lines": [
+      {"raw_text": "BENG2 WFR COKLAT 20G 3 BOX 20PCS @36500", "line_total": 109500, "ocr_confidence": 0.95},
+      {"raw_text": "CHTZS JGNG BKR 15G 2 DUS 40PCS @67000", "line_total": 134000, "ocr_confidence": 0.90},
+      {"raw_text": "LAYS RMPT LAUT 14G 1 DUS 40PCS @72000", "line_total": 72000, "ocr_confidence": 0.92},
+      {"raw_text": "YUPI GUMMY BEAR 1 BOX 24PCS @26500", "line_total": 26500, "ocr_confidence": 0.87},
+      {"raw_text": "AQUA 600ML 3 DUS 24PCS @45000", "line_total": 135000, "ocr_confidence": 0.97},
+      {"raw_text": "SSU UHT ULTRA MILK 250ML 2 DUS 24PCS @132000", "line_total": 264000, "ocr_confidence": 0.94}
+    ]
+  },
+  {
+    "id": "NOTA-03",
+    "title": "Nota Lonjakan Harga & Shrinkflation (Agen Jaya)",
+    "description": "Mengandung anomali lonjakan harga telur (Z > 1.8) dan penyusutan netto Cheetos 15g -> 11g (shrinkflation) + 1 token OCR kabur.",
+    "merchant": "AGEN SEMBAKO JAYA",
+    "date": "2026-11-02",
+    "lines": [
+      {"raw_text": "TLR AYM NGR 2 RAK 30PCS @64500", "line_total": 129000, "ocr_confidence": 0.93},
+      {"raw_text": "CHTZS JGNG BKR 11G 1 DUS 40PCS @68000", "line_total": 68000, "ocr_confidence": 0.78},
+      {"raw_text": "GLP GULA PASIR 1KG 5 PK @18500", "line_total": 92500, "ocr_confidence": 0.92},
+      {"raw_text": "MNYK GRG BIMOLI 2L 2 PCH @39000", "line_total": 78000, "ocr_confidence": 0.91}
+    ]
+  },
+  {
+    "id": "NOTA-04",
+    "title": "Nota Peringatan Higiene Minyak Goreng (SDG 3)",
+    "description": "Nota pembelian tepung & bahan gorengan besar namun pembelian minyak goreng sangat minim (indikasi minyak dipakai berulang).",
+    "merchant": "PASAR INDUK TERPADU",
+    "date": "2026-11-18",
+    "lines": [
+      {"raw_text": "TPG TRG SEGITIGA BIRU 1KG 18 PK @13200", "line_total": 237600, "ocr_confidence": 0.95},
+      {"raw_text": "TAHU PUTIH SEGAR 6 BKS @18000", "line_total": 108000, "ocr_confidence": 0.90},
+      {"raw_text": "MNYK GRG FILMA 2L 1 PCH @35500", "line_total": 35500, "ocr_confidence": 0.94},
+      {"raw_text": "TEH GLAS 350ML 4 DUS 24PCS @58000", "line_total": 232000, "ocr_confidence": 0.96}
+    ]
+  }
+]
