@@ -5,369 +5,459 @@
     "Utama": [
       {
         "name": "Nota saja",
-        "loss": 175436,
-        "waste": 2.9,
-        "short": 48.27,
+        "loss": 173846,
+        "waste": 2.89,
+        "short": 49.04,
         "asked": 0.0,
-        "fill": 84.73,
-        "fresh_short": 80.63,
-        "durable_short": 7.81,
+        "fill": 84.53,
+        "fresh_short": 80.57,
+        "durable_short": 9.63,
         "saving95": [
-          7379,
-          9109
+          7089,
+          8858
         ]
       },
       {
         "name": "Rutin",
-        "loss": 172712,
-        "waste": 2.96,
-        "short": 48.24,
+        "loss": 171275,
+        "waste": 2.95,
+        "short": 48.97,
         "asked": 1.0,
-        "fill": 84.94,
-        "fresh_short": 80.3,
-        "durable_short": 8.16,
+        "fill": 84.72,
+        "fresh_short": 80.2,
+        "durable_short": 9.93,
         "saving95": [
-          4609,
-          6432
+          4494,
+          6310
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 167192,
-        "waste": 2.79,
-        "short": 48.59,
+        "loss": 165873,
+        "waste": 2.77,
+        "short": 49.38,
         "asked": 0.5625,
-        "fill": 84.91,
-        "fresh_short": 80.58,
-        "durable_short": 8.6,
+        "fill": 84.67,
+        "fresh_short": 80.46,
+        "durable_short": 10.52,
         "waste_delta95": [
-          -1.239,
-          -1.106
+          -0.043,
+          0.003
         ],
         "short_delta95": [
-          -2.362,
-          -1.892
+          0.671,
+          0.894
+        ],
+        "fresh_delta95": [
+          -0.255,
+          0.005
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 163286,
-        "waste": 2.73,
-        "short": 49.25,
+        "loss": 162150,
+        "waste": 2.7,
+        "short": 50.08,
         "asked": 1.0,
-        "fill": 84.74,
-        "fresh_short": 80.55,
-        "durable_short": 10.13,
+        "fill": 84.47,
+        "fresh_short": 80.45,
+        "durable_short": 12.12,
         "saving95": [
-          -4335,
-          -3476
+          -4170,
+          -3275
         ]
       }
     ],
     "Banyak gangguan": [
       {
         "name": "Nota saja",
-        "loss": 175436,
-        "waste": 2.9,
-        "short": 48.27,
+        "loss": 173846,
+        "waste": 2.89,
+        "short": 49.04,
         "asked": 0.0,
-        "fill": 84.73,
-        "fresh_short": 80.63,
-        "durable_short": 7.81,
+        "fill": 84.53,
+        "fresh_short": 80.57,
+        "durable_short": 9.63,
         "saving95": [
-          2346,
-          3986
+          2271,
+          3924
         ]
       },
       {
         "name": "Rutin",
-        "loss": 174419,
-        "waste": 2.98,
-        "short": 48.28,
+        "loss": 172982,
+        "waste": 2.97,
+        "short": 48.98,
         "asked": 1.0,
-        "fill": 84.81,
-        "fresh_short": 80.33,
-        "durable_short": 8.22,
+        "fill": 84.6,
+        "fresh_short": 80.21,
+        "durable_short": 9.94,
         "saving95": [
-          1301,
-          2998
+          1404,
+          3062
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 172270,
-        "waste": 2.92,
-        "short": 48.46,
+        "loss": 170749,
+        "waste": 2.89,
+        "short": 49.26,
         "asked": 0.5625,
-        "fill": 84.83,
-        "fresh_short": 80.56,
-        "durable_short": 8.34,
+        "fill": 84.6,
+        "fresh_short": 80.47,
+        "durable_short": 10.24,
         "waste_delta95": [
-          -1.377,
-          -1.24
+          -0.048,
+          -0.006
         ],
         "short_delta95": [
-          -2.032,
-          -1.593
+          0.689,
+          0.903
+        ],
+        "fresh_delta95": [
+          -0.218,
+          0.035
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 170655,
-        "waste": 2.92,
-        "short": 48.86,
+        "loss": 169248,
+        "waste": 2.89,
+        "short": 49.73,
         "asked": 1.0,
-        "fill": 84.71,
-        "fresh_short": 80.46,
-        "durable_short": 9.35,
+        "fill": 84.44,
+        "fresh_short": 80.42,
+        "durable_short": 11.37,
         "saving95": [
-          -1978,
-          -1252
+          -1916,
+          -1085
         ]
       }
     ],
     "Permintaan independen": [
       {
         "name": "Nota saja",
-        "loss": 167820,
-        "waste": 2.55,
-        "short": 48.23,
+        "loss": 165790,
+        "waste": 2.54,
+        "short": 48.83,
         "asked": 0.0,
-        "fill": 85.03,
-        "fresh_short": 81.91,
-        "durable_short": 6.13,
+        "fill": 84.9,
+        "fresh_short": 81.88,
+        "durable_short": 7.52,
         "saving95": [
-          -21,
-          1798
+          85,
+          1874
         ]
       },
       {
         "name": "Rutin",
-        "loss": 167657,
-        "waste": 2.84,
-        "short": 48.13,
+        "loss": 165533,
+        "waste": 2.8,
+        "short": 48.76,
         "asked": 1.0,
-        "fill": 85.14,
-        "fresh_short": 81.24,
-        "durable_short": 6.75,
+        "fill": 84.99,
+        "fresh_short": 81.23,
+        "durable_short": 8.17,
         "saving95": [
-          -266,
-          1716
+          -262,
+          1708
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 166931,
-        "waste": 2.75,
-        "short": 47.86,
+        "loss": 164810,
+        "waste": 2.73,
+        "short": 48.55,
         "asked": 0.5625,
-        "fill": 85.15,
-        "fresh_short": 80.82,
-        "durable_short": 6.66,
+        "fill": 84.99,
+        "fresh_short": 80.84,
+        "durable_short": 8.18,
         "waste_delta95": [
-          -1.256,
-          -1.145
+          -0.043,
+          0.0
         ],
         "short_delta95": [
-          -1.379,
-          -0.945
+          0.582,
+          0.798
+        ],
+        "fresh_delta95": [
+          -0.098,
+          0.148
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 163626,
-        "waste": 2.73,
-        "short": 48.54,
+        "loss": 161777,
+        "waste": 2.7,
+        "short": 49.14,
         "asked": 1.0,
-        "fill": 85.04,
-        "fresh_short": 80.78,
-        "durable_short": 8.24,
+        "fill": 84.86,
+        "fresh_short": 80.79,
+        "durable_short": 9.57,
         "saving95": [
-          -3694,
-          -2918
+          -3448,
+          -2618
         ]
       }
     ],
     "Kalender uji": [
       {
         "name": "Nota saja",
-        "loss": 173315,
+        "loss": 172311,
         "waste": 3.06,
-        "short": 47.86,
+        "short": 48.32,
         "asked": 0.0,
-        "fill": 85.06,
-        "fresh_short": 80.02,
-        "durable_short": 7.67,
+        "fill": 84.93,
+        "fresh_short": 80.03,
+        "durable_short": 8.68,
         "saving95": [
-          7492,
-          9437
+          7417,
+          9358
         ]
       },
       {
         "name": "Rutin",
-        "loss": 170616,
-        "waste": 3.14,
-        "short": 47.67,
+        "loss": 169379,
+        "waste": 3.13,
+        "short": 48.35,
         "asked": 1.0,
-        "fill": 85.3,
-        "fresh_short": 79.51,
-        "durable_short": 7.87,
+        "fill": 85.09,
+        "fresh_short": 79.49,
+        "durable_short": 9.44,
         "saving95": [
-          4825,
-          6705
+          4493,
+          6417
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 164851,
+        "loss": 163924,
         "waste": 2.91,
-        "short": 47.96,
+        "short": 48.46,
         "asked": 0.5417,
-        "fill": 85.29,
-        "fresh_short": 79.98,
-        "durable_short": 7.94,
+        "fill": 85.12,
+        "fresh_short": 79.99,
+        "durable_short": 9.05,
         "waste_delta95": [
-          -1.177,
-          -1.067
+          -0.01,
+          0.009
         ],
         "short_delta95": [
-          -1.952,
-          -1.529
+          0.433,
+          0.567
+        ],
+        "fresh_delta95": [
+          -0.051,
+          0.067
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 161277,
+        "loss": 160128,
         "waste": 2.86,
-        "short": 48.53,
+        "short": 49.35,
         "asked": 1.0,
-        "fill": 85.11,
-        "fresh_short": 80.03,
-        "durable_short": 9.16,
+        "fill": 84.85,
+        "fresh_short": 79.96,
+        "durable_short": 11.1,
         "saving95": [
-          -3988,
-          -3161
+          -4272,
+          -3320
         ]
       }
     ],
     "Validasi baru": [
       {
         "name": "Nota saja",
-        "loss": 175650,
+        "loss": 174553,
         "waste": 2.86,
-        "short": 48.49,
+        "short": 49.09,
         "asked": 0.0,
-        "fill": 84.72,
+        "fill": 84.61,
         "fresh_short": 80.8,
-        "durable_short": 8.11,
+        "durable_short": 9.46,
         "saving95": [
-          7205,
-          9044
+          7190,
+          9071
         ]
       },
       {
         "name": "Rutin",
-        "loss": 173430,
-        "waste": 2.93,
-        "short": 48.33,
+        "loss": 171853,
+        "waste": 2.91,
+        "short": 49.08,
         "asked": 1.0,
-        "fill": 84.93,
-        "fresh_short": 80.5,
-        "durable_short": 8.1,
+        "fill": 84.75,
+        "fresh_short": 80.45,
+        "durable_short": 9.86,
         "saving95": [
-          5011,
-          6800
+          4507,
+          6353
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 167525,
-        "waste": 2.67,
-        "short": 48.99,
+        "loss": 166423,
+        "waste": 2.66,
+        "short": 49.6,
         "asked": 0.5833,
-        "fill": 84.84,
-        "fresh_short": 81.2,
-        "durable_short": 8.71,
+        "fill": 84.69,
+        "fresh_short": 81.15,
+        "durable_short": 10.15,
         "waste_delta95": [
-          -1.476,
-          -1.368
+          -0.036,
+          0.006
         ],
         "short_delta95": [
-          -1.654,
-          -1.212
+          0.527,
+          0.695
+        ],
+        "fresh_delta95": [
+          -0.134,
+          0.034
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 164606,
-        "waste": 2.65,
-        "short": 49.63,
+        "loss": 162676,
+        "waste": 2.62,
+        "short": 50.66,
         "asked": 1.0,
-        "fill": 84.67,
-        "fresh_short": 81.32,
-        "durable_short": 10.02,
+        "fill": 84.37,
+        "fresh_short": 81.21,
+        "durable_short": 12.46,
         "saving95": [
-          -3281,
-          -2557
+          -4169,
+          -3325
+        ]
+      }
+    ],
+    "Uji alokasi": [
+      {
+        "name": "Nota saja",
+        "loss": 175921,
+        "waste": 3.24,
+        "short": 48.94,
+        "asked": 0.0,
+        "fill": 84.81,
+        "fresh_short": 80.06,
+        "durable_short": 10.05,
+        "saving95": [
+          8271,
+          10139
+        ]
+      },
+      {
+        "name": "Rutin",
+        "loss": 173220,
+        "waste": 3.23,
+        "short": 48.88,
+        "asked": 1.0,
+        "fill": 84.93,
+        "fresh_short": 79.84,
+        "durable_short": 10.18,
+        "saving95": [
+          5604,
+          7404
+        ]
+      },
+      {
+        "name": "Adaptif",
+        "loss": 166716,
+        "waste": 3.01,
+        "short": 49.22,
+        "asked": 0.5625,
+        "fill": 84.97,
+        "fresh_short": 80.22,
+        "durable_short": 10.47,
+        "waste_delta95": [
+          -0.029,
+          0.009
+        ],
+        "short_delta95": [
+          0.812,
+          1.017
+        ],
+        "fresh_delta95": [
+          -0.208,
+          -0.001
+        ]
+      },
+      {
+        "name": "Selalu roti",
+        "loss": 164051,
+        "waste": 2.9,
+        "short": 49.78,
+        "asked": 1.0,
+        "fill": 84.71,
+        "fresh_short": 80.48,
+        "durable_short": 11.4,
+        "saving95": [
+          -3135,
+          -2194
         ]
       }
     ],
     "Anggaran longgar": [
       {
         "name": "Nota saja",
-        "loss": 166884,
+        "loss": 165788,
         "waste": 4.32,
-        "short": 42.34,
+        "short": 42.84,
         "asked": 0.0,
-        "fill": 87.7,
+        "fill": 87.63,
         "fresh_short": 74.99,
-        "durable_short": 1.53,
+        "durable_short": 2.65,
         "saving95": [
-          13277,
-          15911
+          12960,
+          15588
         ]
       },
       {
         "name": "Rutin",
-        "loss": 163821,
+        "loss": 162729,
         "waste": 4.38,
-        "short": 42.14,
+        "short": 42.7,
         "asked": 1.0,
-        "fill": 88.01,
-        "fresh_short": 74.57,
-        "durable_short": 1.61,
+        "fill": 87.9,
+        "fresh_short": 74.53,
+        "durable_short": 2.91,
         "saving95": [
-          10214,
-          12848
+          9886,
+          12542
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 152290,
+        "loss": 151514,
         "waste": 4.17,
-        "short": 41.92,
+        "short": 42.48,
         "asked": 0.9167,
-        "fill": 88.3,
-        "fresh_short": 74.23,
-        "durable_short": 1.53,
+        "fill": 88.15,
+        "fresh_short": 74.12,
+        "durable_short": 2.92,
         "waste_delta95": [
-          -1.277,
-          -1.152
+          -0.016,
+          0.013
         ],
         "short_delta95": [
-          -0.601,
-          -0.288
+          0.476,
+          0.64
+        ],
+        "fresh_delta95": [
+          -0.176,
+          -0.032
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 151731,
+        "loss": 150955,
         "waste": 4.16,
-        "short": 41.82,
+        "short": 42.37,
         "asked": 1.0,
-        "fill": 88.31,
-        "fresh_short": 74.05,
-        "durable_short": 1.53,
+        "fill": 88.17,
+        "fresh_short": 73.94,
+        "durable_short": 2.92,
         "saving95": [
           -813,
           -306
@@ -377,13 +467,13 @@
     "Semua satu hari": [
       {
         "name": "Nota saja",
-        "loss": 125531,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 0.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "saving95": [
           0,
           0
@@ -391,172 +481,184 @@
       },
       {
         "name": "Rutin",
-        "loss": 124493,
-        "waste": 2.73,
-        "short": 44.32,
+        "loss": 123405,
+        "waste": 2.71,
+        "short": 45.04,
         "asked": 1.0,
-        "fill": 78.44,
-        "fresh_short": 78.15,
-        "durable_short": 2.03,
+        "fill": 78.24,
+        "fresh_short": 77.86,
+        "durable_short": 4.01,
         "saving95": [
-          -1337,
-          -739
+          -1279,
+          -672
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 125531,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 0.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "waste_delta95": [
-          -1.136,
-          -1.019
+          -0.052,
+          -0.018
         ],
         "short_delta95": [
-          -1.951,
-          -1.526
+          0.49,
+          0.654
+        ],
+        "fresh_delta95": [
+          -0.238,
+          -0.012
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 123320,
-        "waste": 2.58,
-        "short": 43.09,
+        "loss": 121661,
+        "waste": 2.56,
+        "short": 44.13,
         "asked": 1.0,
-        "fill": 77.9,
-        "fresh_short": 75.85,
-        "durable_short": 2.15,
+        "fill": 77.67,
+        "fresh_short": 75.63,
+        "durable_short": 4.75,
         "saving95": [
-          -2847,
-          -1575
+          -3380,
+          -2060
         ]
       }
     ],
     "Sehari tanpa ambang": [
       {
         "name": "Nota saja",
-        "loss": 125531,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 0.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "saving95": [
-          2622,
-          3735
+          3015,
+          4145
         ]
       },
       {
         "name": "Rutin",
-        "loss": 124493,
-        "waste": 2.73,
-        "short": 44.32,
+        "loss": 123405,
+        "waste": 2.71,
+        "short": 45.04,
         "asked": 1.0,
-        "fill": 78.44,
-        "fresh_short": 78.15,
-        "durable_short": 2.03,
+        "fill": 78.24,
+        "fresh_short": 77.86,
+        "durable_short": 4.01,
         "saving95": [
-          1520,
-          2762
+          1984,
+          3224
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 122352,
-        "waste": 2.62,
-        "short": 43.23,
+        "loss": 120801,
+        "waste": 2.59,
+        "short": 44.21,
         "asked": 1.0,
-        "fill": 78.27,
-        "fresh_short": 76.2,
-        "durable_short": 2.02,
+        "fill": 77.98,
+        "fresh_short": 75.86,
+        "durable_short": 4.65,
         "waste_delta95": [
-          -1.191,
-          -1.061
+          -0.118,
+          -0.046
         ],
         "short_delta95": [
-          -3.329,
-          -2.87
+          -0.579,
+          -0.19
+        ],
+        "fresh_delta95": [
+          -3.223,
+          -2.568
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 123320,
-        "waste": 2.58,
-        "short": 43.09,
+        "loss": 121661,
+        "waste": 2.56,
+        "short": 44.13,
         "asked": 1.0,
-        "fill": 77.9,
-        "fresh_short": 75.85,
-        "durable_short": 2.15,
+        "fill": 77.67,
+        "fresh_short": 75.63,
+        "durable_short": 4.75,
         "saving95": [
-          691,
-          1244
+          540,
+          1179
         ]
       }
     ],
     "Utama tanpa ambang": [
       {
         "name": "Nota saja",
-        "loss": 175436,
-        "waste": 2.9,
-        "short": 48.27,
+        "loss": 173846,
+        "waste": 2.89,
+        "short": 49.04,
         "asked": 0.0,
-        "fill": 84.73,
-        "fresh_short": 80.63,
-        "durable_short": 7.81,
+        "fill": 84.53,
+        "fresh_short": 80.57,
+        "durable_short": 9.63,
         "saving95": [
-          10196,
-          12038
+          9621,
+          11520
         ]
       },
       {
         "name": "Rutin",
-        "loss": 172712,
-        "waste": 2.96,
-        "short": 48.24,
+        "loss": 171275,
+        "waste": 2.95,
+        "short": 48.97,
         "asked": 1.0,
-        "fill": 84.94,
-        "fresh_short": 80.3,
-        "durable_short": 8.16,
+        "fill": 84.72,
+        "fresh_short": 80.2,
+        "durable_short": 9.93,
         "saving95": [
-          7457,
-          9331
+          7047,
+          8951
         ]
       },
       {
         "name": "Adaptif",
-        "loss": 164318,
-        "waste": 2.77,
-        "short": 48.69,
+        "loss": 163276,
+        "waste": 2.74,
+        "short": 49.38,
         "asked": 1.0,
-        "fill": 84.97,
-        "fresh_short": 80.35,
-        "durable_short": 9.12,
+        "fill": 84.72,
+        "fresh_short": 80.22,
+        "durable_short": 10.82,
         "waste_delta95": [
-          -1.256,
-          -1.125
+          -0.073,
+          -0.008
         ],
         "short_delta95": [
-          -2.259,
-          -1.792
+          0.636,
+          0.929
+        ],
+        "fresh_delta95": [
+          -0.543,
+          -0.19
         ]
       },
       {
         "name": "Selalu roti",
-        "loss": 163286,
-        "waste": 2.73,
-        "short": 49.25,
+        "loss": 162150,
+        "waste": 2.7,
+        "short": 50.08,
         "asked": 1.0,
-        "fill": 84.74,
-        "fresh_short": 80.55,
-        "durable_short": 10.13,
+        "fill": 84.47,
+        "fresh_short": 80.45,
+        "durable_short": 12.12,
         "saving95": [
-          -1354,
-          -710
+          -1476,
+          -776
         ]
       }
     ]
@@ -565,653 +667,781 @@
     "Utama": [
       {
         "name": "Roti gandum",
-        "loss": 163286,
-        "waste": 2.73,
-        "short": 49.25,
+        "loss": 162150,
+        "waste": 2.7,
+        "short": 50.08,
         "asked": 1.0,
-        "fill": 84.74,
-        "fresh_short": 80.55,
-        "durable_short": 10.13,
+        "fill": 84.47,
+        "fresh_short": 80.45,
+        "durable_short": 12.12,
         "saving95": [
-          -4335,
-          -3476
+          -4170,
+          -3275
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 173699,
-        "waste": 2.93,
-        "short": 48.23,
+        "loss": 172650,
+        "waste": 2.91,
+        "short": 48.88,
         "asked": 1.0,
-        "fill": 84.85,
+        "fill": 84.67,
         "fresh_short": 80.48,
-        "durable_short": 7.92,
+        "durable_short": 9.39,
         "saving95": [
-          5644,
-          7370
+          5889,
+          7665
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 173278,
-        "waste": 2.99,
-        "short": 47.72,
+        "loss": 171294,
+        "waste": 2.98,
+        "short": 48.49,
         "asked": 1.0,
-        "fill": 84.93,
-        "fresh_short": 80.25,
-        "durable_short": 7.06,
+        "fill": 84.75,
+        "fresh_short": 80.2,
+        "durable_short": 8.85,
         "saving95": [
-          5196,
-          6977
+          4495,
+          6347
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 174565,
+        "loss": 173284,
         "waste": 2.94,
-        "short": 48.15,
+        "short": 48.81,
         "asked": 1.0,
-        "fill": 84.82,
-        "fresh_short": 80.47,
-        "durable_short": 7.76,
+        "fill": 84.67,
+        "fresh_short": 80.4,
+        "durable_short": 9.32,
         "saving95": [
-          6442,
-          8304
+          6513,
+          8309
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 173866,
-        "waste": 2.99,
-        "short": 48.11,
+        "loss": 172649,
+        "waste": 2.98,
+        "short": 48.79,
         "asked": 1.0,
-        "fill": 84.91,
-        "fresh_short": 80.23,
-        "durable_short": 7.96,
+        "fill": 84.64,
+        "fresh_short": 80.09,
+        "durable_short": 9.67,
         "saving95": [
-          5768,
-          7581
+          5887,
+          7665
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 172732,
-        "waste": 2.88,
-        "short": 48.39,
+        "loss": 171536,
+        "waste": 2.87,
+        "short": 49.08,
         "asked": 1.0,
-        "fill": 84.91,
-        "fresh_short": 80.69,
-        "durable_short": 8.01,
+        "fill": 84.72,
+        "fresh_short": 80.63,
+        "durable_short": 9.65,
         "saving95": [
-          4570,
-          6511
+          4678,
+          6649
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 173127,
-        "waste": 3.05,
-        "short": 48.02,
+        "loss": 171595,
+        "waste": 3.04,
+        "short": 48.98,
         "asked": 1.0,
-        "fill": 85.09,
-        "fresh_short": 79.78,
-        "durable_short": 8.32,
+        "fill": 84.8,
+        "fresh_short": 79.74,
+        "durable_short": 10.53,
         "saving95": [
-          4994,
-          6876
+          4780,
+          6665
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 174214,
-        "waste": 3.09,
-        "short": 48.02,
+        "loss": 172452,
+        "waste": 3.07,
+        "short": 49.0,
         "asked": 1.0,
-        "fill": 85.22,
-        "fresh_short": 79.95,
-        "durable_short": 8.11,
+        "fill": 84.88,
+        "fresh_short": 79.9,
+        "durable_short": 10.39,
         "saving95": [
-          6115,
-          7929
+          5618,
+          7541
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 174020,
-        "waste": 3.1,
-        "short": 47.94,
+        "loss": 172292,
+        "waste": 3.07,
+        "short": 48.85,
         "asked": 1.0,
-        "fill": 85.08,
-        "fresh_short": 79.73,
-        "durable_short": 8.2,
+        "fill": 84.82,
+        "fresh_short": 79.72,
+        "durable_short": 10.27,
         "saving95": [
-          5919,
-          7738
+          5456,
+          7382
         ]
       }
     ],
     "Banyak gangguan": [
       {
         "name": "Roti gandum",
-        "loss": 170655,
-        "waste": 2.92,
-        "short": 48.86,
+        "loss": 169248,
+        "waste": 2.89,
+        "short": 49.73,
         "asked": 1.0,
-        "fill": 84.71,
-        "fresh_short": 80.46,
-        "durable_short": 9.35,
+        "fill": 84.44,
+        "fresh_short": 80.42,
+        "durable_short": 11.37,
         "saving95": [
-          -1978,
-          -1252
+          -1916,
+          -1085
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 174318,
-        "waste": 2.92,
-        "short": 48.34,
+        "loss": 173242,
+        "waste": 2.91,
+        "short": 49.03,
         "asked": 1.0,
-        "fill": 84.76,
-        "fresh_short": 80.49,
-        "durable_short": 8.15,
+        "fill": 84.57,
+        "fresh_short": 80.45,
+        "durable_short": 9.74,
         "saving95": [
-          1241,
-          2856
+          1680,
+          3306
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 174604,
+        "loss": 172874,
         "waste": 2.96,
-        "short": 48.07,
+        "short": 48.88,
         "asked": 1.0,
-        "fill": 84.78,
-        "fresh_short": 80.32,
-        "durable_short": 7.76,
+        "fill": 84.58,
+        "fresh_short": 80.25,
+        "durable_short": 9.67,
         "saving95": [
-          1511,
-          3158
+          1286,
+          2965
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 174946,
-        "waste": 2.94,
-        "short": 48.32,
+        "loss": 173497,
+        "waste": 2.93,
+        "short": 49.03,
         "asked": 1.0,
-        "fill": 84.73,
-        "fresh_short": 80.53,
-        "durable_short": 8.07,
+        "fill": 84.57,
+        "fresh_short": 80.51,
+        "durable_short": 9.69,
         "saving95": [
-          1840,
-          3512
+          1942,
+          3555
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 174515,
-        "waste": 2.97,
-        "short": 48.33,
+        "loss": 173219,
+        "waste": 2.96,
+        "short": 49.05,
         "asked": 1.0,
-        "fill": 84.79,
-        "fresh_short": 80.35,
-        "durable_short": 8.3,
+        "fill": 84.56,
+        "fresh_short": 80.24,
+        "durable_short": 10.07,
         "saving95": [
-          1397,
-          3094
+          1633,
+          3308
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 174235,
-        "waste": 2.93,
-        "short": 48.32,
+        "loss": 172926,
+        "waste": 2.92,
+        "short": 49.0,
         "asked": 1.0,
-        "fill": 84.83,
-        "fresh_short": 80.6,
-        "durable_short": 7.97,
+        "fill": 84.64,
+        "fresh_short": 80.51,
+        "durable_short": 9.62,
         "saving95": [
-          1012,
-          2917
+          1228,
+          3127
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 174680,
-        "waste": 3.07,
-        "short": 48.06,
+        "loss": 173007,
+        "waste": 3.05,
+        "short": 48.95,
         "asked": 1.0,
-        "fill": 84.94,
-        "fresh_short": 80.01,
-        "durable_short": 8.14,
+        "fill": 84.7,
+        "fresh_short": 79.94,
+        "durable_short": 10.2,
         "saving95": [
-          1524,
-          3297
+          1362,
+          3155
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 175110,
-        "waste": 3.11,
-        "short": 48.07,
+        "loss": 173264,
+        "waste": 3.07,
+        "short": 49.05,
         "asked": 1.0,
-        "fill": 85.01,
-        "fresh_short": 80.08,
-        "durable_short": 8.07,
+        "fill": 84.72,
+        "fresh_short": 80.11,
+        "durable_short": 10.21,
         "saving95": [
-          1976,
-          3704
+          1622,
+          3410
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 174910,
-        "waste": 3.1,
-        "short": 48.04,
+        "loss": 173232,
+        "waste": 3.07,
+        "short": 48.86,
         "asked": 1.0,
-        "fill": 84.94,
-        "fresh_short": 80.04,
-        "durable_short": 8.04,
+        "fill": 84.7,
+        "fresh_short": 79.96,
+        "durable_short": 9.99,
         "saving95": [
-          1798,
-          3483
+          1602,
+          3364
         ]
       }
     ],
     "Permintaan independen": [
       {
         "name": "Roti gandum",
-        "loss": 163626,
-        "waste": 2.73,
-        "short": 48.54,
+        "loss": 161777,
+        "waste": 2.7,
+        "short": 49.14,
         "asked": 1.0,
-        "fill": 85.04,
-        "fresh_short": 80.78,
-        "durable_short": 8.24,
+        "fill": 84.86,
+        "fresh_short": 80.79,
+        "durable_short": 9.57,
         "saving95": [
-          -3694,
-          -2918
+          -3448,
+          -2618
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 166036,
+        "loss": 164747,
         "waste": 2.56,
-        "short": 48.39,
+        "short": 48.9,
         "asked": 1.0,
-        "fill": 85.08,
-        "fresh_short": 81.78,
-        "durable_short": 6.66,
+        "fill": 84.96,
+        "fresh_short": 81.76,
+        "durable_short": 7.83,
         "saving95": [
-          -1811,
-          20
+          -974,
+          848
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 167020,
-        "waste": 2.65,
-        "short": 48.2,
+        "loss": 164809,
+        "waste": 2.63,
+        "short": 48.95,
         "asked": 1.0,
-        "fill": 85.05,
-        "fresh_short": 81.61,
-        "durable_short": 6.43,
+        "fill": 84.89,
+        "fresh_short": 81.58,
+        "durable_short": 8.16,
         "saving95": [
-          -879,
-          1055
+          -981,
+          979
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 166743,
+        "loss": 165208,
         "waste": 2.57,
-        "short": 48.44,
+        "short": 48.94,
         "asked": 1.0,
-        "fill": 85.0,
-        "fresh_short": 81.85,
-        "durable_short": 6.67,
+        "fill": 84.9,
+        "fresh_short": 81.8,
+        "durable_short": 7.88,
         "saving95": [
-          -1135,
-          758
+          -536,
+          1332
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 166213,
-        "waste": 2.62,
-        "short": 48.4,
+        "loss": 164466,
+        "waste": 2.6,
+        "short": 49.09,
         "asked": 1.0,
-        "fill": 85.13,
+        "fill": 84.93,
         "fresh_short": 81.56,
-        "durable_short": 6.95,
+        "durable_short": 8.49,
         "saving95": [
-          -1635,
-          198
+          -1254,
+          566
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 169377,
-        "waste": 2.86,
-        "short": 47.99,
+        "loss": 167637,
+        "waste": 2.85,
+        "short": 48.5,
         "asked": 1.0,
-        "fill": 85.13,
-        "fresh_short": 81.36,
-        "durable_short": 6.27,
+        "fill": 85.01,
+        "fresh_short": 81.35,
+        "durable_short": 7.44,
         "saving95": [
-          1413,
-          3479
+          1804,
+          3850
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 169106,
-        "waste": 3.08,
-        "short": 47.75,
+        "loss": 166479,
+        "waste": 3.04,
+        "short": 48.59,
         "asked": 1.0,
-        "fill": 85.3,
-        "fresh_short": 80.74,
-        "durable_short": 6.52,
+        "fill": 85.13,
+        "fresh_short": 80.83,
+        "durable_short": 8.3,
         "saving95": [
-          1212,
-          3138
+          687,
+          2651
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 168091,
-        "waste": 3.16,
-        "short": 47.68,
+        "loss": 165122,
+        "waste": 3.03,
+        "short": 48.56,
         "asked": 1.0,
-        "fill": 85.41,
-        "fresh_short": 80.81,
-        "durable_short": 6.28,
+        "fill": 85.21,
+        "fresh_short": 80.88,
+        "durable_short": 8.17,
         "saving95": [
-          205,
-          2115
+          -641,
+          1265
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 168785,
-        "waste": 3.15,
-        "short": 47.63,
+        "loss": 166142,
+        "waste": 3.08,
+        "short": 48.38,
         "asked": 1.0,
-        "fill": 85.3,
-        "fresh_short": 80.6,
-        "durable_short": 6.41,
+        "fill": 85.13,
+        "fresh_short": 80.63,
+        "durable_short": 8.08,
         "saving95": [
-          909,
-          2797
+          372,
+          2292
         ]
       }
     ],
     "Kalender uji": [
       {
         "name": "Roti gandum",
-        "loss": 161277,
+        "loss": 160128,
         "waste": 2.86,
-        "short": 48.53,
+        "short": 49.35,
         "asked": 1.0,
-        "fill": 85.11,
-        "fresh_short": 80.03,
-        "durable_short": 9.16,
+        "fill": 84.85,
+        "fresh_short": 79.96,
+        "durable_short": 11.1,
         "saving95": [
-          -3988,
-          -3161
+          -4272,
+          -3320
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 172340,
+        "loss": 171622,
         "waste": 3.11,
-        "short": 47.85,
+        "short": 48.22,
         "asked": 1.0,
-        "fill": 85.14,
-        "fresh_short": 79.8,
-        "durable_short": 7.9,
+        "fill": 85.04,
+        "fresh_short": 79.79,
+        "durable_short": 8.76,
         "saving95": [
-          6469,
-          8509
+          6639,
+          8757
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 171574,
-        "waste": 3.09,
-        "short": 47.65,
+        "loss": 170215,
+        "waste": 3.1,
+        "short": 48.27,
         "asked": 1.0,
-        "fill": 85.09,
-        "fresh_short": 80.0,
-        "durable_short": 7.22,
+        "fill": 84.94,
+        "fresh_short": 79.98,
+        "durable_short": 8.63,
         "saving95": [
-          5706,
-          7741
+          5262,
+          7320
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 172837,
-        "waste": 3.12,
-        "short": 47.63,
+        "loss": 171346,
+        "waste": 3.11,
+        "short": 48.26,
         "asked": 1.0,
-        "fill": 85.13,
-        "fresh_short": 79.77,
-        "durable_short": 7.45,
+        "fill": 85.03,
+        "fresh_short": 79.78,
+        "durable_short": 8.87,
         "saving95": [
-          6964,
-          9008
+          6407,
+          8438
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 172761,
+        "loss": 171599,
         "waste": 3.1,
-        "short": 47.61,
+        "short": 48.14,
         "asked": 1.0,
-        "fill": 85.19,
-        "fresh_short": 79.87,
-        "durable_short": 7.29,
+        "fill": 85.04,
+        "fresh_short": 79.83,
+        "durable_short": 8.54,
         "saving95": [
-          6896,
-          8924
+          6647,
+          8702
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 170664,
-        "waste": 3.11,
-        "short": 47.7,
+        "loss": 169746,
+        "waste": 3.12,
+        "short": 48.1,
         "asked": 1.0,
-        "fill": 85.32,
-        "fresh_short": 79.6,
-        "durable_short": 7.82,
+        "fill": 85.2,
+        "fresh_short": 79.59,
+        "durable_short": 8.74,
         "saving95": [
-          4753,
-          6873
+          4768,
+          6877
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 170533,
+        "loss": 169182,
         "waste": 3.2,
-        "short": 47.68,
+        "short": 48.42,
         "asked": 1.0,
-        "fill": 85.53,
-        "fresh_short": 79.45,
-        "durable_short": 7.97,
+        "fill": 85.32,
+        "fresh_short": 79.42,
+        "durable_short": 9.68,
         "saving95": [
-          4620,
-          6744
+          4183,
+          6334
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 172278,
+        "loss": 171358,
         "waste": 3.29,
-        "short": 47.45,
+        "short": 48.19,
         "asked": 1.0,
-        "fill": 85.56,
-        "fresh_short": 79.2,
-        "durable_short": 7.77,
+        "fill": 85.3,
+        "fresh_short": 79.11,
+        "durable_short": 9.53,
         "saving95": [
-          6402,
-          8451
+          6358,
+          8509
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 172384,
+        "loss": 170625,
         "waste": 3.33,
-        "short": 47.24,
+        "short": 48.12,
         "asked": 1.0,
-        "fill": 85.51,
-        "fresh_short": 78.72,
-        "durable_short": 7.88,
+        "fill": 85.19,
+        "fresh_short": 78.67,
+        "durable_short": 9.93,
         "saving95": [
-          6495,
-          8572
+          5620,
+          7782
         ]
       }
     ],
     "Validasi baru": [
       {
         "name": "Roti gandum",
-        "loss": 164606,
-        "waste": 2.65,
-        "short": 49.63,
+        "loss": 162676,
+        "waste": 2.62,
+        "short": 50.66,
         "asked": 1.0,
-        "fill": 84.67,
-        "fresh_short": 81.32,
-        "durable_short": 10.02,
+        "fill": 84.37,
+        "fresh_short": 81.21,
+        "durable_short": 12.46,
         "saving95": [
-          -3281,
-          -2557
+          -4169,
+          -3325
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 174276,
-        "waste": 2.9,
-        "short": 48.28,
+        "loss": 173854,
+        "waste": 2.91,
+        "short": 48.58,
         "asked": 1.0,
-        "fill": 84.83,
+        "fill": 84.77,
         "fresh_short": 80.52,
-        "durable_short": 7.99,
+        "durable_short": 8.67,
         "saving95": [
-          5817,
-          7685
+          6477,
+          8385
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 173159,
-        "waste": 2.97,
-        "short": 48.14,
+        "loss": 171398,
+        "waste": 2.95,
+        "short": 48.88,
         "asked": 1.0,
-        "fill": 84.93,
-        "fresh_short": 80.68,
-        "durable_short": 7.47,
+        "fill": 84.78,
+        "fresh_short": 80.62,
+        "durable_short": 9.2,
         "saving95": [
-          4633,
-          6635
+          3946,
+          6005
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 175098,
+        "loss": 174005,
         "waste": 2.91,
-        "short": 48.14,
+        "short": 48.68,
         "asked": 1.0,
-        "fill": 84.85,
-        "fresh_short": 80.59,
-        "durable_short": 7.58,
+        "fill": 84.75,
+        "fresh_short": 80.52,
+        "durable_short": 8.89,
         "saving95": [
-          6608,
-          8537
+          6561,
+          8603
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 174616,
+        "loss": 173281,
         "waste": 2.94,
-        "short": 48.24,
+        "short": 48.9,
         "asked": 1.0,
-        "fill": 84.91,
-        "fresh_short": 80.37,
-        "durable_short": 8.08,
+        "fill": 84.75,
+        "fresh_short": 80.36,
+        "durable_short": 9.57,
         "saving95": [
-          6159,
-          8022
+          5898,
+          7819
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 173062,
-        "waste": 2.84,
-        "short": 48.45,
+        "loss": 171860,
+        "waste": 2.83,
+        "short": 49.14,
         "asked": 1.0,
-        "fill": 84.93,
-        "fresh_short": 80.71,
-        "durable_short": 8.11,
+        "fill": 84.79,
+        "fresh_short": 80.73,
+        "durable_short": 9.65,
         "saving95": [
-          4473,
-          6601
+          4316,
+          6558
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 173217,
-        "waste": 2.94,
-        "short": 48.48,
+        "loss": 171808,
+        "waste": 2.93,
+        "short": 49.16,
         "asked": 1.0,
-        "fill": 85.07,
-        "fresh_short": 80.34,
-        "durable_short": 8.67,
+        "fill": 84.93,
+        "fresh_short": 80.37,
+        "durable_short": 10.15,
         "saving95": [
-          4781,
-          6604
+          4474,
+          6296
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 174744,
-        "waste": 3.06,
-        "short": 48.21,
+        "loss": 173157,
+        "waste": 3.04,
+        "short": 49.12,
         "asked": 1.0,
-        "fill": 85.16,
-        "fresh_short": 80.08,
-        "durable_short": 8.37,
+        "fill": 84.89,
+        "fresh_short": 80.09,
+        "durable_short": 10.41,
         "saving95": [
-          6282,
-          8156
+          5737,
+          7732
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 174465,
-        "waste": 3.0,
-        "short": 48.03,
+        "loss": 172946,
+        "waste": 2.99,
+        "short": 48.75,
         "asked": 1.0,
-        "fill": 85.08,
-        "fresh_short": 79.98,
-        "durable_short": 8.08,
+        "fill": 84.9,
+        "fresh_short": 79.88,
+        "durable_short": 9.84,
         "saving95": [
-          5976,
-          7904
+          5529,
+          7516
+        ]
+      }
+    ],
+    "Uji alokasi": [
+      {
+        "name": "Roti gandum",
+        "loss": 164051,
+        "waste": 2.9,
+        "short": 49.78,
+        "asked": 1.0,
+        "fill": 84.71,
+        "fresh_short": 80.48,
+        "durable_short": 11.4,
+        "saving95": [
+          -3135,
+          -2194
+        ]
+      },
+      {
+        "name": "Wafer cokelat",
+        "loss": 175536,
+        "waste": 3.25,
+        "short": 48.59,
+        "asked": 1.0,
+        "fill": 84.81,
+        "fresh_short": 79.87,
+        "durable_short": 9.48,
+        "saving95": [
+          7877,
+          9764
+        ]
+      },
+      {
+        "name": "Susu UHT",
+        "loss": 173215,
+        "waste": 3.27,
+        "short": 48.74,
+        "asked": 1.0,
+        "fill": 84.9,
+        "fresh_short": 79.78,
+        "durable_short": 9.94,
+        "saving95": [
+          5517,
+          7481
+        ]
+      },
+      {
+        "name": "Air mineral",
+        "loss": 175257,
+        "waste": 3.27,
+        "short": 48.62,
+        "asked": 1.0,
+        "fill": 84.93,
+        "fresh_short": 79.83,
+        "durable_short": 9.61,
+        "saving95": [
+          7559,
+          9522
+        ]
+      },
+      {
+        "name": "Teh gelas",
+        "loss": 174988,
+        "waste": 3.26,
+        "short": 48.77,
+        "asked": 1.0,
+        "fill": 84.83,
+        "fresh_short": 79.97,
+        "durable_short": 9.76,
+        "saving95": [
+          7306,
+          9238
+        ]
+      },
+      {
+        "name": "Nasi ayam",
+        "loss": 172781,
+        "waste": 3.21,
+        "short": 49.03,
+        "asked": 1.0,
+        "fill": 84.98,
+        "fresh_short": 79.87,
+        "durable_short": 10.48,
+        "saving95": [
+          5030,
+          7100
+        ]
+      },
+      {
+        "name": "Nasi kuning",
+        "loss": 173868,
+        "waste": 3.23,
+        "short": 49.08,
+        "asked": 1.0,
+        "fill": 85.03,
+        "fresh_short": 80.04,
+        "durable_short": 10.39,
+        "saving95": [
+          6183,
+          8121
+        ]
+      },
+      {
+        "name": "Risol sayur",
+        "loss": 174938,
+        "waste": 3.41,
+        "short": 48.85,
+        "asked": 1.0,
+        "fill": 85.09,
+        "fresh_short": 79.35,
+        "durable_short": 10.72,
+        "saving95": [
+          7254,
+          9190
+        ]
+      },
+      {
+        "name": "Buah potong",
+        "loss": 175233,
+        "waste": 3.4,
+        "short": 48.37,
+        "asked": 1.0,
+        "fill": 85.07,
+        "fresh_short": 79.15,
+        "durable_short": 9.91,
+        "saving95": [
+          7564,
+          9470
         ]
       }
     ],
     "Anggaran longgar": [
       {
         "name": "Roti gandum",
-        "loss": 151731,
+        "loss": 150955,
         "waste": 4.16,
-        "short": 41.82,
+        "short": 42.37,
         "asked": 1.0,
-        "fill": 88.31,
-        "fresh_short": 74.05,
-        "durable_short": 1.53,
+        "fill": 88.17,
+        "fresh_short": 73.94,
+        "durable_short": 2.92,
         "saving95": [
           -813,
           -306
@@ -1219,498 +1449,498 @@
       },
       {
         "name": "Wafer cokelat",
-        "loss": 166298,
+        "loss": 165758,
         "waste": 4.32,
-        "short": 42.36,
+        "short": 42.62,
         "asked": 1.0,
-        "fill": 87.7,
+        "fill": 87.65,
         "fresh_short": 74.99,
-        "durable_short": 1.57,
+        "durable_short": 2.15,
         "saving95": [
-          12696,
-          15320
+          12929,
+          15558
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 165083,
+        "loss": 163109,
         "waste": 4.32,
-        "short": 42.56,
+        "short": 43.18,
         "asked": 1.0,
-        "fill": 87.62,
+        "fill": 87.51,
         "fresh_short": 74.99,
-        "durable_short": 2.02,
+        "durable_short": 3.42,
         "saving95": [
-          11525,
-          14060
+          10324,
+          12866
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 166734,
+        "loss": 165422,
         "waste": 4.32,
-        "short": 42.35,
+        "short": 42.97,
         "asked": 1.0,
-        "fill": 87.7,
+        "fill": 87.61,
         "fresh_short": 74.99,
-        "durable_short": 1.56,
+        "durable_short": 2.95,
         "saving95": [
-          13126,
-          15761
+          12589,
+          15227
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 166831,
+        "loss": 165602,
         "waste": 4.32,
-        "short": 42.36,
+        "short": 42.91,
         "asked": 1.0,
-        "fill": 87.7,
+        "fill": 87.61,
         "fresh_short": 74.99,
-        "durable_short": 1.57,
+        "durable_short": 2.81,
         "saving95": [
-          13224,
-          15857
+          12775,
+          15401
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 162420,
+        "loss": 161352,
         "waste": 4.41,
-        "short": 42.0,
+        "short": 42.5,
         "asked": 1.0,
-        "fill": 88.19,
+        "fill": 88.12,
         "fresh_short": 74.38,
-        "durable_short": 1.53,
+        "durable_short": 2.66,
         "saving95": [
-          8624,
-          11635
+          8334,
+          11341
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 163554,
-        "waste": 4.56,
-        "short": 41.79,
+        "loss": 162543,
+        "waste": 4.55,
+        "short": 42.37,
         "asked": 1.0,
-        "fill": 88.35,
-        "fresh_short": 74.0,
-        "durable_short": 1.53,
+        "fill": 88.23,
+        "fresh_short": 73.96,
+        "durable_short": 2.89,
         "saving95": [
-          9817,
-          12711
+          9588,
+          12470
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 165493,
-        "waste": 4.61,
-        "short": 41.88,
+        "loss": 164523,
+        "waste": 4.59,
+        "short": 42.58,
         "asked": 1.0,
-        "fill": 88.39,
-        "fresh_short": 74.17,
-        "durable_short": 1.53,
+        "fill": 88.19,
+        "fresh_short": 74.15,
+        "durable_short": 3.13,
         "saving95": [
-          11851,
-          14554
+          11637,
+          14381
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 165445,
+        "loss": 164335,
         "waste": 4.61,
-        "short": 41.53,
+        "short": 42.07,
         "asked": 1.0,
-        "fill": 88.23,
+        "fill": 88.14,
         "fresh_short": 73.52,
-        "durable_short": 1.53,
+        "durable_short": 2.76,
         "saving95": [
-          11822,
-          14487
+          11507,
+          14134
         ]
       }
     ],
     "Semua satu hari": [
       {
         "name": "Roti gandum",
-        "loss": 123320,
-        "waste": 2.58,
-        "short": 43.09,
+        "loss": 121661,
+        "waste": 2.56,
+        "short": 44.13,
         "asked": 1.0,
-        "fill": 77.9,
-        "fresh_short": 75.85,
-        "durable_short": 2.15,
+        "fill": 77.67,
+        "fresh_short": 75.63,
+        "durable_short": 4.75,
         "saving95": [
-          -2847,
-          -1575
+          -3380,
+          -2060
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 125043,
-        "waste": 2.75,
-        "short": 44.27,
+        "loss": 123695,
+        "waste": 2.71,
+        "short": 44.92,
         "asked": 1.0,
-        "fill": 78.39,
-        "fresh_short": 78.33,
-        "durable_short": 1.69,
+        "fill": 78.21,
+        "fresh_short": 78.13,
+        "durable_short": 3.41,
         "saving95": [
-          -690,
-          -286
+          -885,
+          -486
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 124112,
-        "waste": 2.79,
-        "short": 44.43,
+        "loss": 122941,
+        "waste": 2.75,
+        "short": 45.24,
         "asked": 1.0,
-        "fill": 78.55,
-        "fresh_short": 78.08,
-        "durable_short": 2.36,
+        "fill": 78.29,
+        "fresh_short": 77.89,
+        "durable_short": 4.43,
         "saving95": [
-          -1642,
-          -1196
+          -1688,
+          -1192
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 124715,
-        "waste": 2.74,
-        "short": 44.44,
+        "loss": 123884,
+        "waste": 2.71,
+        "short": 44.94,
         "asked": 1.0,
-        "fill": 78.4,
-        "fresh_short": 78.28,
-        "durable_short": 2.16,
+        "fill": 78.24,
+        "fresh_short": 78.19,
+        "durable_short": 3.39,
         "saving95": [
-          -991,
-          -642
+          -674,
+          -321
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 125540,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 1.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "saving95": [
-          5,
-          12
+          0,
+          0
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 123363,
-        "waste": 2.65,
-        "short": 44.63,
+        "loss": 122043,
+        "waste": 2.62,
+        "short": 45.59,
         "asked": 1.0,
-        "fill": 78.5,
-        "fresh_short": 78.9,
-        "durable_short": 1.78,
+        "fill": 78.23,
+        "fresh_short": 78.73,
+        "durable_short": 4.15,
         "saving95": [
-          -2556,
-          -1781
+          -2788,
+          -1889
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 123914,
-        "waste": 2.77,
-        "short": 44.28,
+        "loss": 122522,
+        "waste": 2.73,
+        "short": 45.09,
         "asked": 1.0,
-        "fill": 78.68,
-        "fresh_short": 78.19,
-        "durable_short": 1.9,
+        "fill": 78.5,
+        "fresh_short": 77.99,
+        "durable_short": 3.97,
         "saving95": [
-          -1982,
-          -1253
+          -2262,
+          -1456
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 124532,
-        "waste": 2.85,
-        "short": 44.25,
+        "loss": 123563,
+        "waste": 2.84,
+        "short": 45.0,
         "asked": 1.0,
-        "fill": 78.9,
-        "fresh_short": 78.06,
-        "durable_short": 1.99,
+        "fill": 78.76,
+        "fresh_short": 77.91,
+        "durable_short": 3.85,
         "saving95": [
-          -1195,
-          -804
+          -1083,
+          -554
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 124654,
-        "waste": 2.77,
-        "short": 44.24,
+        "loss": 123798,
+        "waste": 2.75,
+        "short": 44.87,
         "asked": 1.0,
-        "fill": 78.61,
-        "fresh_short": 78.12,
-        "durable_short": 1.89,
+        "fill": 78.47,
+        "fresh_short": 77.98,
+        "durable_short": 3.47,
         "saving95": [
-          -1107,
-          -647
+          -900,
+          -265
         ]
       }
     ],
     "Sehari tanpa ambang": [
       {
         "name": "Roti gandum",
-        "loss": 123320,
-        "waste": 2.58,
-        "short": 43.09,
+        "loss": 121661,
+        "waste": 2.56,
+        "short": 44.13,
         "asked": 1.0,
-        "fill": 77.9,
-        "fresh_short": 75.85,
-        "durable_short": 2.15,
+        "fill": 77.67,
+        "fresh_short": 75.63,
+        "durable_short": 4.75,
         "saving95": [
-          691,
-          1244
+          540,
+          1179
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 125043,
-        "waste": 2.75,
-        "short": 44.27,
+        "loss": 123695,
+        "waste": 2.71,
+        "short": 44.92,
         "asked": 1.0,
-        "fill": 78.39,
-        "fresh_short": 78.33,
-        "durable_short": 1.69,
+        "fill": 78.21,
+        "fresh_short": 78.13,
+        "durable_short": 3.41,
         "saving95": [
-          2089,
-          3293
+          2312,
+          3476
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 124112,
-        "waste": 2.79,
-        "short": 44.43,
+        "loss": 122941,
+        "waste": 2.75,
+        "short": 45.24,
         "asked": 1.0,
-        "fill": 78.55,
-        "fresh_short": 78.08,
-        "durable_short": 2.36,
+        "fill": 78.29,
+        "fresh_short": 77.89,
+        "durable_short": 4.43,
         "saving95": [
-          1204,
-          2316
+          1605,
+          2675
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 124715,
-        "waste": 2.74,
-        "short": 44.44,
+        "loss": 123884,
+        "waste": 2.71,
+        "short": 44.94,
         "asked": 1.0,
-        "fill": 78.4,
-        "fresh_short": 78.28,
-        "durable_short": 2.16,
+        "fill": 78.24,
+        "fresh_short": 78.19,
+        "durable_short": 3.39,
         "saving95": [
-          1778,
-          2946
+          2508,
+          3658
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 125540,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 1.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "saving95": [
-          2631,
-          3744
+          3015,
+          4145
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 123363,
-        "waste": 2.65,
-        "short": 44.63,
+        "loss": 122043,
+        "waste": 2.62,
+        "short": 45.59,
         "asked": 1.0,
-        "fill": 78.5,
-        "fresh_short": 78.9,
-        "durable_short": 1.78,
+        "fill": 78.23,
+        "fresh_short": 78.73,
+        "durable_short": 4.15,
         "saving95": [
-          329,
-          1692
+          535,
+          1948
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 123914,
-        "waste": 2.77,
-        "short": 44.28,
+        "loss": 122522,
+        "waste": 2.73,
+        "short": 45.09,
         "asked": 1.0,
-        "fill": 78.68,
-        "fresh_short": 78.19,
-        "durable_short": 1.9,
+        "fill": 78.5,
+        "fresh_short": 77.99,
+        "durable_short": 3.97,
         "saving95": [
-          928,
-          2194
+          1035,
+          2407
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 124532,
-        "waste": 2.85,
-        "short": 44.25,
+        "loss": 123563,
+        "waste": 2.84,
+        "short": 45.0,
         "asked": 1.0,
-        "fill": 78.9,
-        "fresh_short": 78.06,
-        "durable_short": 1.99,
+        "fill": 78.76,
+        "fresh_short": 77.91,
+        "durable_short": 3.85,
         "saving95": [
-          1591,
-          2768
+          2150,
+          3373
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 124654,
-        "waste": 2.77,
-        "short": 44.24,
+        "loss": 123798,
+        "waste": 2.75,
+        "short": 44.87,
         "asked": 1.0,
-        "fill": 78.61,
-        "fresh_short": 78.12,
-        "durable_short": 1.89,
+        "fill": 78.47,
+        "fresh_short": 77.98,
+        "durable_short": 3.47,
         "saving95": [
-          1674,
-          2931
+          2347,
+          3647
         ]
       }
     ],
     "Utama tanpa ambang": [
       {
         "name": "Roti gandum",
-        "loss": 163286,
-        "waste": 2.73,
-        "short": 49.25,
+        "loss": 162150,
+        "waste": 2.7,
+        "short": 50.08,
         "asked": 1.0,
-        "fill": 84.74,
-        "fresh_short": 80.55,
-        "durable_short": 10.13,
+        "fill": 84.47,
+        "fresh_short": 80.45,
+        "durable_short": 12.12,
         "saving95": [
-          -1354,
-          -710
+          -1476,
+          -776
         ]
       },
       {
         "name": "Wafer cokelat",
-        "loss": 173699,
-        "waste": 2.93,
-        "short": 48.23,
+        "loss": 172650,
+        "waste": 2.91,
+        "short": 48.88,
         "asked": 1.0,
-        "fill": 84.85,
+        "fill": 84.67,
         "fresh_short": 80.48,
-        "durable_short": 7.92,
+        "durable_short": 9.39,
         "saving95": [
-          8466,
-          10295
+          8426,
+          10322
         ]
       },
       {
         "name": "Susu UHT",
-        "loss": 173278,
-        "waste": 2.99,
-        "short": 47.72,
+        "loss": 171294,
+        "waste": 2.98,
+        "short": 48.49,
         "asked": 1.0,
-        "fill": 84.93,
-        "fresh_short": 80.25,
-        "durable_short": 7.06,
+        "fill": 84.75,
+        "fresh_short": 80.2,
+        "durable_short": 8.85,
         "saving95": [
-          8085,
-          9835
+          7096,
+          8939
         ]
       },
       {
         "name": "Air mineral",
-        "loss": 174565,
+        "loss": 173284,
         "waste": 2.94,
-        "short": 48.15,
+        "short": 48.81,
         "asked": 1.0,
-        "fill": 84.82,
-        "fresh_short": 80.47,
-        "durable_short": 7.76,
+        "fill": 84.67,
+        "fresh_short": 80.4,
+        "durable_short": 9.32,
         "saving95": [
-          9295,
-          11198
+          9081,
+          10936
         ]
       },
       {
         "name": "Teh gelas",
-        "loss": 173866,
-        "waste": 2.99,
-        "short": 48.11,
+        "loss": 172649,
+        "waste": 2.98,
+        "short": 48.79,
         "asked": 1.0,
-        "fill": 84.91,
-        "fresh_short": 80.23,
-        "durable_short": 7.96,
+        "fill": 84.64,
+        "fresh_short": 80.09,
+        "durable_short": 9.67,
         "saving95": [
-          8586,
-          10510
+          8416,
+          10330
         ]
       },
       {
         "name": "Nasi ayam",
-        "loss": 172732,
-        "waste": 2.88,
-        "short": 48.39,
+        "loss": 171536,
+        "waste": 2.87,
+        "short": 49.08,
         "asked": 1.0,
-        "fill": 84.91,
-        "fresh_short": 80.69,
-        "durable_short": 8.01,
+        "fill": 84.72,
+        "fresh_short": 80.63,
+        "durable_short": 9.65,
         "saving95": [
-          7417,
-          9411
+          7241,
+          9279
         ]
       },
       {
         "name": "Nasi kuning",
-        "loss": 173127,
-        "waste": 3.05,
-        "short": 48.02,
+        "loss": 171595,
+        "waste": 3.04,
+        "short": 48.98,
         "asked": 1.0,
-        "fill": 85.09,
-        "fresh_short": 79.78,
-        "durable_short": 8.32,
+        "fill": 84.8,
+        "fresh_short": 79.74,
+        "durable_short": 10.53,
         "saving95": [
-          7829,
-          9788
+          7335,
+          9304
         ]
       },
       {
         "name": "Risol sayur",
-        "loss": 174214,
-        "waste": 3.09,
-        "short": 48.02,
+        "loss": 172452,
+        "waste": 3.07,
+        "short": 49.0,
         "asked": 1.0,
-        "fill": 85.22,
-        "fresh_short": 79.95,
-        "durable_short": 8.11,
+        "fill": 84.88,
+        "fresh_short": 79.9,
+        "durable_short": 10.39,
         "saving95": [
-          8953,
-          10839
+          8177,
+          10175
         ]
       },
       {
         "name": "Buah potong",
-        "loss": 174020,
-        "waste": 3.1,
-        "short": 47.94,
+        "loss": 172292,
+        "waste": 3.07,
+        "short": 48.85,
         "asked": 1.0,
-        "fill": 85.08,
-        "fresh_short": 79.73,
-        "durable_short": 8.2,
+        "fill": 84.82,
+        "fresh_short": 79.72,
+        "durable_short": 10.27,
         "saving95": [
-          8761,
-          10643
+          8006,
+          10026
         ]
       }
     ]
@@ -1776,6 +2006,18 @@
       "Buah potong": 0,
       "Lewati": 20
     },
+    "Uji alokasi": {
+      "Roti gandum": 27,
+      "Wafer cokelat": 0,
+      "Susu UHT": 0,
+      "Air mineral": 0,
+      "Teh gelas": 0,
+      "Nasi ayam": 0,
+      "Nasi kuning": 0,
+      "Risol sayur": 0,
+      "Buah potong": 0,
+      "Lewati": 21
+    },
     "Anggaran longgar": {
       "Roti gandum": 44,
       "Wafer cokelat": 0,
@@ -1837,8 +2079,8 @@
         "fresh_short": 83.6,
         "durable_short": 20.7,
         "saving95": [
-          -8418,
-          -6931
+          -7112,
+          -5600
         ]
       },
       {
@@ -1851,26 +2093,26 @@
         "fresh_short": 83.62,
         "durable_short": 20.99,
         "saving95": [
-          -9188,
-          -7786
+          -7919,
+          -6418
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 168458,
-        "waste": 2.79,
-        "short": 48.81,
+        "loss": 167157,
+        "waste": 2.78,
+        "short": 49.61,
         "asked": 0.5625,
-        "fill": 84.72,
-        "fresh_short": 80.57,
-        "durable_short": 9.11,
+        "fill": 84.49,
+        "fresh_short": 80.49,
+        "durable_short": 11.02,
         "saving95": [
-          553,
-          1979
+          612,
+          1956
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 157732,
         "waste": 3.96,
         "short": 50.72,
@@ -1879,8 +2121,22 @@
         "fresh_short": 76.74,
         "durable_short": 18.2,
         "saving95": [
-          -10137,
-          -8782
+          -8839,
+          -7443
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 167192,
+        "waste": 2.79,
+        "short": 48.59,
+        "asked": 0.5625,
+        "fill": 84.91,
+        "fresh_short": 80.58,
+        "durable_short": 8.6,
+        "saving95": [
+          1007,
+          1630
         ]
       }
     ],
@@ -1895,8 +2151,8 @@
         "fresh_short": 83.2,
         "durable_short": 20.2,
         "saving95": [
-          -5865,
-          -4172
+          -4371,
+          -2624
         ]
       },
       {
@@ -1909,26 +2165,26 @@
         "fresh_short": 83.19,
         "durable_short": 20.37,
         "saving95": [
-          -6108,
-          -4401
+          -4626,
+          -2841
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 172730,
-        "waste": 2.92,
-        "short": 48.57,
+        "loss": 171330,
+        "waste": 2.9,
+        "short": 49.43,
         "asked": 0.5625,
-        "fill": 84.7,
-        "fresh_short": 80.5,
-        "durable_short": 8.66,
+        "fill": 84.47,
+        "fresh_short": 80.46,
+        "durable_short": 10.63,
         "saving95": [
-          -240,
-          1161
+          -104,
+          1266
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 165244,
         "waste": 4.23,
         "short": 50.27,
@@ -1937,8 +2193,22 @@
         "fresh_short": 76.37,
         "durable_short": 17.65,
         "saving95": [
-          -7765,
-          -6286
+          -6279,
+          -4730
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 172270,
+        "waste": 2.92,
+        "short": 48.46,
+        "asked": 0.5625,
+        "fill": 84.83,
+        "fresh_short": 80.56,
+        "durable_short": 8.34,
+        "saving95": [
+          1247,
+          1795
         ]
       }
     ],
@@ -1953,8 +2223,8 @@
         "fresh_short": 83.16,
         "durable_short": 16.29,
         "saving95": [
-          -7821,
-          -6185
+          -5727,
+          -4035
         ]
       },
       {
@@ -1967,26 +2237,26 @@
         "fresh_short": 82.94,
         "durable_short": 16.58,
         "saving95": [
-          -7603,
-          -5944
+          -5518,
+          -3785
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 165501,
-        "waste": 2.66,
-        "short": 48.42,
+        "loss": 163462,
+        "waste": 2.63,
+        "short": 49.01,
         "asked": 0.5625,
-        "fill": 85.03,
-        "fresh_short": 81.27,
-        "durable_short": 7.37,
+        "fill": 84.88,
+        "fresh_short": 81.28,
+        "durable_short": 8.67,
         "saving95": [
-          -2096,
-          -764
+          -2028,
+          -667
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 156601,
         "waste": 3.95,
         "short": 49.02,
@@ -1995,8 +2265,22 @@
         "fresh_short": 76.59,
         "durable_short": 14.55,
         "saving95": [
-          -10978,
-          -9684
+          -8920,
+          -7498
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 166931,
+        "waste": 2.75,
+        "short": 47.86,
+        "asked": 0.5625,
+        "fill": 85.15,
+        "fresh_short": 80.82,
+        "durable_short": 6.66,
+        "saving95": [
+          1858,
+          2385
         ]
       }
     ],
@@ -2011,8 +2295,8 @@
         "fresh_short": 83.26,
         "durable_short": 19.96,
         "saving95": [
-          -6711,
-          -5016
+          -5756,
+          -4117
         ]
       },
       {
@@ -2025,26 +2309,26 @@
         "fresh_short": 83.2,
         "durable_short": 20.22,
         "saving95": [
-          -8189,
-          -6417
+          -7228,
+          -5525
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 167058,
-        "waste": 2.95,
-        "short": 48.28,
+        "loss": 166023,
+        "waste": 2.96,
+        "short": 48.95,
         "asked": 0.5417,
-        "fill": 85.08,
-        "fresh_short": 80.13,
-        "durable_short": 8.48,
+        "fill": 84.88,
+        "fresh_short": 80.09,
+        "durable_short": 10.03,
         "saving95": [
-          1528,
-          2887
+          1446,
+          2752
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 158276,
         "waste": 4.03,
         "short": 49.7,
@@ -2053,8 +2337,22 @@
         "fresh_short": 76.68,
         "durable_short": 15.97,
         "saving95": [
-          -7144,
-          -6005
+          -6220,
+          -5075
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 164851,
+        "waste": 2.91,
+        "short": 47.96,
+        "asked": 0.5417,
+        "fill": 85.29,
+        "fresh_short": 79.98,
+        "durable_short": 7.94,
+        "saving95": [
+          760,
+          1093
         ]
       }
     ],
@@ -2069,8 +2367,8 @@
         "fresh_short": 83.25,
         "durable_short": 19.5,
         "saving95": [
-          -6993,
-          -5710
+          -5950,
+          -4549
         ]
       },
       {
@@ -2083,26 +2381,26 @@
         "fresh_short": 83.17,
         "durable_short": 19.85,
         "saving95": [
-          -7607,
-          -6281
+          -6563,
+          -5120
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 169119,
+        "loss": 167634,
         "waste": 2.73,
-        "short": 49.11,
+        "short": 49.99,
         "asked": 0.5833,
-        "fill": 84.7,
-        "fresh_short": 81.1,
-        "durable_short": 9.12,
+        "fill": 84.48,
+        "fresh_short": 81.08,
+        "durable_short": 11.12,
         "saving95": [
-          1001,
-          2188
+          576,
+          1847
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 160565,
         "waste": 4.09,
         "short": 50.42,
@@ -2111,8 +2409,94 @@
         "fresh_short": 76.81,
         "durable_short": 17.43,
         "saving95": [
-          -7499,
-          -6421
+          -6440,
+          -5276
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 167525,
+        "waste": 2.67,
+        "short": 48.99,
+        "asked": 0.5833,
+        "fill": 84.84,
+        "fresh_short": 81.2,
+        "durable_short": 8.71,
+        "saving95": [
+          815,
+          1389
+        ]
+      }
+    ],
+    "Uji alokasi": [
+      {
+        "name": "Adaptif lama",
+        "loss": 161157,
+        "waste": 2.02,
+        "short": 55.25,
+        "asked": 0.8542,
+        "fill": 82.82,
+        "fresh_short": 83.65,
+        "durable_short": 19.75,
+        "saving95": [
+          -6436,
+          -4681
+        ]
+      },
+      {
+        "name": "Selalu roti lama",
+        "loss": 160189,
+        "waste": 2.0,
+        "short": 55.41,
+        "asked": 1.0,
+        "fill": 82.79,
+        "fresh_short": 83.76,
+        "durable_short": 19.98,
+        "saving95": [
+          -7384,
+          -5671
+        ]
+      },
+      {
+        "name": "Roti berkala",
+        "loss": 169570,
+        "waste": 3.07,
+        "short": 49.42,
+        "asked": 0.5625,
+        "fill": 84.74,
+        "fresh_short": 80.37,
+        "durable_short": 10.74,
+        "saving95": [
+          2085,
+          3624
+        ]
+      },
+      {
+        "name": "Fokus stok",
+        "loss": 159616,
+        "waste": 4.29,
+        "short": 50.33,
+        "asked": 0.7292,
+        "fill": 85.63,
+        "fresh_short": 76.47,
+        "durable_short": 17.67,
+        "saving95": [
+          -7678,
+          -6522
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 168585,
+        "waste": 3.02,
+        "short": 48.31,
+        "asked": 0.5625,
+        "fill": 85.21,
+        "fresh_short": 80.32,
+        "durable_short": 8.29,
+        "saving95": [
+          1579,
+          2160
         ]
       }
     ],
@@ -2127,8 +2511,8 @@
         "fresh_short": 81.51,
         "durable_short": 10.51,
         "saving95": [
-          -483,
-          1011
+          226,
+          1853
         ]
       },
       {
@@ -2141,26 +2525,26 @@
         "fresh_short": 81.46,
         "durable_short": 10.51,
         "saving95": [
-          -1112,
-          401
+          -410,
+          1251
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 153118,
+        "loss": 152265,
         "waste": 4.18,
-        "short": 41.83,
+        "short": 42.39,
         "asked": 0.9167,
-        "fill": 88.27,
-        "fresh_short": 74.08,
-        "durable_short": 1.53,
+        "fill": 88.13,
+        "fresh_short": 73.98,
+        "durable_short": 2.9,
         "saving95": [
-          411,
-          1243
+          323,
+          1178
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 149868,
         "waste": 5.39,
         "short": 42.36,
@@ -2169,8 +2553,22 @@
         "fresh_short": 72.06,
         "durable_short": 5.24,
         "saving95": [
-          -2843,
-          -2003
+          -2125,
+          -1168
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 152290,
+        "waste": 4.17,
+        "short": 41.92,
+        "asked": 0.9167,
+        "fill": 88.3,
+        "fresh_short": 74.23,
+        "durable_short": 1.53,
+        "saving95": [
+          544,
+          1008
         ]
       }
     ],
@@ -2185,8 +2583,8 @@
         "fresh_short": 82.18,
         "durable_short": 14.94,
         "saving95": [
-          -4442,
-          -3163
+          -3323,
+          -1981
         ]
       },
       {
@@ -2199,26 +2597,26 @@
         "fresh_short": 81.2,
         "durable_short": 15.87,
         "saving95": [
-          -9585,
-          -8019
+          -8483,
+          -6821
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 125531,
-        "waste": 2.67,
-        "short": 44.59,
+        "loss": 124381,
+        "waste": 2.64,
+        "short": 45.17,
         "asked": 0.0,
-        "fill": 78.21,
-        "fresh_short": 78.75,
-        "durable_short": 1.9,
+        "fill": 78.05,
+        "fresh_short": 78.63,
+        "durable_short": 3.34,
         "saving95": [
           0,
           0
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 119579,
         "waste": 3.75,
         "short": 46.33,
@@ -2227,8 +2625,22 @@
         "fresh_short": 75.75,
         "durable_short": 9.57,
         "saving95": [
-          -6414,
-          -5490
+          -5308,
+          -4296
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 125531,
+        "waste": 2.67,
+        "short": 44.59,
+        "asked": 0.0,
+        "fill": 78.21,
+        "fresh_short": 78.75,
+        "durable_short": 1.9,
+        "saving95": [
+          960,
+          1340
         ]
       }
     ],
@@ -2243,8 +2655,8 @@
         "fresh_short": 82.18,
         "durable_short": 14.94,
         "saving95": [
-          -1421,
-          175
+          135,
+          1721
         ]
       },
       {
@@ -2257,26 +2669,26 @@
         "fresh_short": 81.2,
         "durable_short": 15.87,
         "saving95": [
-          -6336,
-          -4911
+          -4789,
+          -3356
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 123320,
-        "waste": 2.58,
-        "short": 43.09,
+        "loss": 121661,
+        "waste": 2.56,
+        "short": 44.13,
         "asked": 1.0,
-        "fill": 77.9,
-        "fresh_short": 75.85,
-        "durable_short": 2.15,
+        "fill": 77.67,
+        "fresh_short": 75.63,
+        "durable_short": 4.75,
         "saving95": [
-          691,
-          1244
+          540,
+          1179
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 119579,
         "waste": 3.75,
         "short": 46.33,
@@ -2285,8 +2697,22 @@
         "fresh_short": 75.75,
         "durable_short": 9.57,
         "saving95": [
-          -3451,
-          -2096
+          -1894,
+          -551
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 125531,
+        "waste": 2.67,
+        "short": 44.59,
+        "asked": 0.0,
+        "fill": 78.21,
+        "fresh_short": 78.75,
+        "durable_short": 1.9,
+        "saving95": [
+          4187,
+          5273
         ]
       }
     ],
@@ -2301,8 +2727,8 @@
         "fresh_short": 83.6,
         "durable_short": 20.7,
         "saving95": [
-          -5561,
-          -4042
+          -4548,
+          -2970
         ]
       },
       {
@@ -2315,26 +2741,26 @@
         "fresh_short": 83.62,
         "durable_short": 20.99,
         "saving95": [
-          -6302,
-          -4926
+          -5315,
+          -3828
         ]
       },
       {
         "name": "Roti berkala",
-        "loss": 163286,
-        "waste": 2.73,
-        "short": 49.25,
+        "loss": 162150,
+        "waste": 2.7,
+        "short": 50.08,
         "asked": 1.0,
-        "fill": 84.74,
-        "fresh_short": 80.55,
-        "durable_short": 10.13,
+        "fill": 84.47,
+        "fresh_short": 80.45,
+        "durable_short": 12.12,
         "saving95": [
-          -1354,
-          -710
+          -1476,
+          -776
         ]
       },
       {
-        "name": "Versi sebelumnya",
+        "name": "Fokus stok",
         "loss": 157732,
         "waste": 3.96,
         "short": 50.72,
@@ -2343,8 +2769,22 @@
         "fresh_short": 76.74,
         "durable_short": 18.2,
         "saving95": [
-          -7230,
-          -5942
+          -6206,
+          -4882
+        ]
+      },
+      {
+        "name": "Versi sebelumnya",
+        "loss": 167192,
+        "waste": 2.79,
+        "short": 48.59,
+        "asked": 0.5625,
+        "fill": 84.91,
+        "fresh_short": 80.58,
+        "durable_short": 8.6,
+        "saving95": [
+          3448,
+          4383
         ]
       }
     ]

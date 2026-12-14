@@ -1,0 +1,82 @@
+{
+  "context_seed": 192837,
+  "demand_seed_start": 10000,
+  "repeats": 1000,
+  "cycles": 48,
+  "questions": {
+    "Roti gandum": 29,
+    "Wafer cokelat": 0,
+    "Susu UHT": 0,
+    "Air mineral": 0,
+    "Teh gelas": 0,
+    "Nasi ayam": 0,
+    "Nasi kuning": 0,
+    "Risol sayur": 0,
+    "Buah potong": 0,
+    "Lewati": 19
+  },
+  "current": {
+    "name": "Adaptif",
+    "loss": 163858,
+    "waste": 2.83,
+    "short": 48.73,
+    "asked": 0.6042,
+    "fill": 85.12,
+    "fresh_short": 80.14,
+    "durable_short": 9.47,
+    "waste_delta95": [
+      -0.012,
+      0.002
+    ],
+    "short_delta95": [
+      0.729,
+      0.8
+    ],
+    "fresh_delta95": [
+      -0.226,
+      -0.151
+    ]
+  },
+  "previous": {
+    "name": "Versi sebelumnya",
+    "loss": 165110,
+    "waste": 2.84,
+    "short": 47.96,
+    "asked": 0.6042,
+    "fill": 85.27,
+    "fresh_short": 80.33,
+    "durable_short": 7.51,
+    "saving95": [
+      1167,
+      1337
+    ]
+  },
+  "periodic": {
+    "name": "Roti berkala",
+    "loss": 165341,
+    "waste": 2.9,
+    "short": 49.08,
+    "asked": 0.6042,
+    "fill": 84.91,
+    "fresh_short": 80.1,
+    "durable_short": 10.3,
+    "saving95": [
+      1272,
+      1693
+    ]
+  },
+  "bread": {
+    "name": "Selalu roti",
+    "loss": 160381,
+    "waste": 2.81,
+    "short": 49.48,
+    "asked": 1.0,
+    "fill": 84.87,
+    "fresh_short": 80.1,
+    "durable_short": 11.22,
+    "saving95": [
+      -3621,
+      -3332
+    ]
+  }
+}

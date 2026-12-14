@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from random import Random
 from statistics import mean, stdev
+from .fresh import reallocate
 from .adaptive import CATALOG, DAILY, MARGIN, Item, decisions, shopping_skus
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,11 +28,13 @@ def scenarios(skus, daily=False, seed=25122026, ample=False):
                 budget = round(sum(i.demand * i.price for i in items) * 2)
             old = decisions(items, budget, legacy=True)
             service = decisions(items, budget, previous=old, service_only=True)
-            yield items, decisions(items, budget, previous=service), (old, service), budget
+            previous = decisions(items, budget, previous=service)
+            plans = reallocate(items, budget, previous, all_questions=True)
+            yield items, plans, (old, service, previous), budget
 
 
 def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
-    old, service = old
+    old, service, previous_plan = old
     top = plans[3]
     truth = []
     total_demand = 0
@@ -52,7 +55,7 @@ def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
     bread = next(i for i, item in enumerate(items) if item.key == "RTI_GND")
     policies = [(plans, q) for q in (None, index % len(items), top, *range(len(items)))]
     policies.extend([(old, old[3]), (old, bread), (plans, bread if scheduled else None),
-                     (service, service[3])])
+                     (service, service[3]), (previous_plan, previous_plan[3])])
     for model, question in policies:
         basket = model[0][2]
         if question is not None:
@@ -76,7 +79,7 @@ def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
 
 def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
     fixed = [CATALOG[i.key][0] for i in cases[0][0]]
-    names = POLICIES + fixed + ["Adaptif lama", "Selalu roti lama", "Roti berkala", "Versi sebelumnya"]
+    names = POLICIES + fixed + ["Adaptif lama", "Selalu roti lama", "Roti berkala", "Fokus stok", "Versi sebelumnya"]
     counts = {n: 0 for n in fixed + ["Lewati"]}
     for _, (_, _, _, top), _, _ in cases:
         counts["Lewati" if top is None else fixed[top]] += 1
@@ -88,7 +91,7 @@ def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
     for seed in range(years):
         rng = Random(seed_start + seed)
         annual = [0.] * len(names)
-        changes = [0., 0.]
+        changes = [0., 0., 0.]
         for t, (items, plans, old, _) in enumerate(cases):
             # Evenly spaced bread prompts with the same count; rotate phase by seed.
             scheduled = (t * quota + seed) % cycles < quota
@@ -96,8 +99,8 @@ def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
             for j, metrics in enumerate(results):
                 annual[j] += metrics[0]
                 if j in (2, len(names) - 1):
-                    for k in range(2):
-                        changes[k] += metrics[k+1] * (1 if j == 2 else -1)
+                    for k, v in enumerate((metrics[1], metrics[2], 100 * metrics[6] / (len(DAILY)+1))):
+                        changes[k] += v * (1 if j == 2 else -1)
                 for k, x in enumerate(metrics):
                     totals[j][k] += x
         paired.append([change / cycles for change in changes])
@@ -117,11 +120,11 @@ def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
             width = 1.96 * stdev(delta) / years ** .5
             row["saving95"] = [round(mean(delta) + sign * width) for sign in (-1, 1)]
         rows.append(row)
-    for metric, deltas in zip(("waste_delta95", "short_delta95"), zip(*paired)):
+    for metric, deltas in zip(("waste_delta95", "short_delta95", "fresh_delta95"), zip(*paired)):
         width = 1.96 * stdev(deltas) / years ** .5
         rows[2][metric] = [round(mean(deltas) + sign * width, 3) for sign in (-1, 1)]
     return (rows[:3] + [dict(rows[3 + fixed.index("Roti gandum")], name="Selalu roti")],
-            rows[3:-4], counts, rows[-4:])
+            rows[3:-5], counts, rows[-5:])
 
 
 def evaluate(years=100):
@@ -138,6 +141,7 @@ def evaluate(years=100):
     record("Permintaan independen", primary, persistence=0)
     record("Kalender uji", list(scenarios(catalog, seed=81736)), seed_start=3000)
     record("Validasi baru", list(scenarios(catalog, seed=613704)), seed_start=5000)
+    record("Uji alokasi", list(scenarios(catalog, seed=702081)), seed_start=7000)
     record("Anggaran longgar", list(scenarios(catalog, ample=True)))
     daily = list(scenarios(catalog, daily=True))
     record("Semua satu hari", daily)

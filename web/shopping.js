@@ -68,6 +68,8 @@ async function shopping(choice) {
         ${item ? '<button class="skip">Ubah jawaban</button>' : ""}`;
       if (item) card.querySelector("button").onclick = () => { clearAnswer(); shopping(); };
     }
+    const moves = plan.rows.filter(r => r.qty !== r.reference)
+      .map(r => `${r.name} ${r.reference} → ${r.qty} pcs`);
     el("basket").innerHTML = `<div class="bill"><div>Estimasi belanja<h2>${formatRp(plan.total)}</h2></div>
         <span>Sisa anggaran<br><strong>${formatRp(budget-plan.total)}</strong></span></div>
       <meter aria-label="Anggaran terpakai" max="${budget || 1}" value="${plan.total}"></meter>
@@ -77,6 +79,8 @@ async function shopping(choice) {
           <small>${r.pack === 1 ? "pcs" : "pak × " + r.pack}</small></div>
           <strong>${formatRp(r.qty*r.price)}</strong></div>`).join("")}
       <details><summary>Dasar estimasi</summary>
+        <p>${moves.length ? "Penyesuaian dari rencana awal · " + moves.join(" · ") : "Jumlah belanja awal dipertahankan."}</p>
+        <p>Penyesuaian harus menjaga tiga perkiraan sekaligus — kekurangan produk segar, sisa makanan, dan kerugian.</p>
         <p>Produk harian hanya untuk besok, tanpa membawa sisa kemarin. Produk lain untuk ${days} hari buka. Harga dari nota terbaru jika tersedia. Laju belanja memakai riwayat demo dan maksimal tiga selang kulakan. Sisa produk nonharian diperkirakan dari jawaban dan jumlah pembelian terakhir.</p>
         ${plan.rows.map(r => `<p>${r.name} · ${r.supply} pcs ${r.scans ? "di nota terakhir" : "(demo)"}</p>`).join("")}
       </details>`;
@@ -101,17 +105,17 @@ function showExperiment() {
   });
   select.onchange = () => {
     const {questions, fixed, comparisons, cycles} = state.appData.experiment;
-    const [old, , periodic, previous] = comparisons[select.value];
+    const [old, , periodic, service, previous] = comparisons[select.value];
     const adaptive = cases[select.value][2];
     const rows = modes[0].getAttribute("aria-pressed") === "true"
       ? [{...old, name:"Awal"}, {...previous, name:"Sebelumnya"}, {...adaptive, name:"Kini"}]
       : cases[select.value];
     const metrics = [
+      ["Kurang · segar", r => formatNum(r.fresh_short, 2) + "%"],
       ["Rugi (Rp)", r => formatNum(r.loss, 0)],
       ["Sisa (pcs)", r => formatNum(r.waste, 2)],
       ["Terpenuhi", r => formatNum(r.fill, 2) + "%"],
       ["Stok kurang", r => formatNum(r.short, 2) + "%"],
-      ["Kurang · segar", r => formatNum(r.fresh_short, 2) + "%"],
       ["Kurang · tahan lama", r => formatNum(r.durable_short, 2) + "%"],
       ["Tanya / " + cycles + " sesi", r => Math.round(r.asked * cycles)],
     ];
@@ -119,7 +123,7 @@ function showExperiment() {
       ${rows.map(r => `<th>${r.name}</th>`).join("")}</tr></thead><tbody>
       ${metrics.map(([label, value]) => `<tr><th>${label}</th>
         ${rows.map(r => `<td>${value(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    el("policyDetail").textContent = `Roti berkala dengan jumlah pertanyaan setara · ${formatRp(periodic.loss)}/siklus, sisa ${formatNum(periodic.waste, 2)} unit dan stok kurang ${formatNum(periodic.short, 2)}%.`;
+    el("policyDetail").textContent = `Roti berkala dengan jumlah pertanyaan setara · ${formatRp(periodic.loss)}/siklus, sisa ${formatNum(periodic.waste, 2)} unit dan stok kurang segar ${formatNum(periodic.fresh_short, 2)}%. Versi fokus stok · ${formatNum(service.fresh_short, 2)}% stok kurang segar dan ${formatNum(service.waste, 2)} unit sisa.`;
     const best = [...fixed[select.value]].sort((a,b) => a.loss - b.loss)[0];
     const picks = Object.entries(questions[select.value]).filter(([, n]) => n)
       .map(([label, n]) => label + " " + n + "×").join(" · ");

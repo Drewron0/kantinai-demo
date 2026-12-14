@@ -6,6 +6,7 @@ from src.nlp_normalizer import normalize_receipt_lines
 from src.adaptive import (WASTE_WEIGHT, SHORTAGE_WEIGHT, predictive, CATALOG, DAILY, shopping_skus, Item, decisions, from_ledger, options, prior, recommend,
                           solve, updates)
 from src.evaluate_adaptive import ROOT, evaluate
+from src.fresh import forecast, nearby, reallocate
 
 SKUS = shopping_skus(json.loads((ROOT / "data/school_calendar_12m.json").read_text())["skus"])
 
@@ -84,6 +85,38 @@ def test_penalty_counts_only_fresh_surplus():
         assert revised[1][1] - original[1][1] == pytest.approx(WASTE_WEIGHT * expected)
 
 
+@pytest.mark.parametrize("budget,changed", [(1400000, True), (1600000, False)])
+def test_fresh_reallocation_preserves_all_three_forecast_limits(budget, changed):
+    items = from_ledger(SKUS, [], 3)
+    reference = decisions(items, budget)
+    result = reallocate(items, budget, reference, all_questions=True)
+    assert result[3] == reference[3]
+    assert all(sum(w for _, _, w in forecast(item)) == pytest.approx(1) for item in items)
+
+    def risks(plan, key, answer):
+        cost = waste = short = loss = 0
+        for i, (item, qty) in enumerate(zip(items, plan[2])):
+            choices = nearby(item, qty, answer if key == i else None)
+            spend, risk, _, left, prob = next(r for r in choices if r[2] == qty)
+            assert qty >= 0 and qty % CATALOG[item.key][1] == 0
+            cost += spend
+            loss += risk
+            if CATALOG[item.key][2] == 1:
+                waste += left
+                short += prob
+        assert cost == plan[0] <= budget
+        return loss, waste, short
+
+    cases = [(reference[0], result[0], None, None)]
+    for i, plans in enumerate(reference[1]):
+        cases.extend((plan, result[1][i][k], i, k) for k, plan in enumerate(plans))
+    for before, after, index, answer in cases:
+        limits = risks(before, index, answer)
+        revised = risks(after, index, answer)
+        assert all(a <= b + 1e-7 for a, b in zip(revised, limits))
+    assert (reference[0][2] != result[0][2]) == changed
+
+
 def test_report_matches_simulation():
     report = evaluate()
     assert report == json.loads((ROOT / "data/adaptive_results.json").read_text())
@@ -93,8 +126,8 @@ def test_report_matches_simulation():
         assert bread["loss"] == report["fixed"][name][0]["loss"]
         assert none["asked"] == 0 and routine["asked"] == 1
         assert 0 <= adaptive["asked"] <= 1
-        old, _, periodic, previous = report["comparisons"][name]
+        old, _, periodic, service, previous = report["comparisons"][name]
         assert periodic["asked"] == adaptive["asked"]
         assert 0 <= adaptive["fill"] <= 100
         if "tanpa ambang" not in name:
-            assert adaptive["asked"] <= previous["asked"] <= old["asked"]
+            assert adaptive["asked"] == previous["asked"] <= service["asked"] <= old["asked"]

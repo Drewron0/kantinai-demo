@@ -214,7 +214,9 @@ def recommend(skus, records, body):
     if not 0 <= budget <= 5000000 or not 1 <= days <= 5:
         raise ValueError("Periksa anggaran dan hari buka.")
     items = from_ledger(skus, records, days)
-    base, branches, values, top = decisions(items, budget)
+    from .fresh import reallocate
+    reference = decisions(items, budget)
+    base, branches, values, top = reallocate(items, budget, reference)
     answer = body.get("answer")
     plan = base
     if answer is not None:
@@ -222,9 +224,10 @@ def recommend(skus, records, body):
                 type(answer) is not int or answer not in range(4)):
             raise ValueError("Rencana berubah. Muat ulang.")
         plan = branches[top][answer]
+    original = reference[0] if answer is None else reference[1][top][answer]
     return dict(threshold=THRESHOLD, total=plan[0], before=base[0], answers=ANSWERS,
                 question=None if top is None else items[top].key,
                 value=0 if top is None else round(values[top]),
                 rows=[dict(key=i.key, name=CATALOG[i.key][0], pack=CATALOG[i.key][1],
-                           daily=i.key in DAILY, price=i.price, supply=i.supply, scans=i.scans, qty=q, before=b)
-                      for i, q, b in zip(items, plan[2], base[2])])
+                           reference=ref, daily=i.key in DAILY, price=i.price, supply=i.supply, scans=i.scans, qty=q, before=b)
+                      for i, q, b, ref in zip(items, plan[2], base[2], original[2])])

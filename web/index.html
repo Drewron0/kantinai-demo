@@ -331,9 +331,9 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
         <details><summary>Metode dan batasan</summary>
           <p id="policyDetail"></p>
           <p id="breadOnly"></p>
-          <p>Terpenuhi menghitung unit permintaan yang terlayani. Stok kurang menghitung produk yang kekurangan minimal satu unit per siklus. Stok kurang dihitung terpisah untuk produk segar dan tahan lama. Bobot risiko dan sisa dipakai hanya untuk memilih rencana, tanpa menambah kerugian yang dilaporkan.</p>
+          <p>Terpenuhi menghitung unit permintaan yang terlayani. Stok kurang menghitung produk yang kekurangan minimal satu unit per siklus. Stok kurang dihitung terpisah untuk produk segar dan tahan lama. Jumlah belanja disesuaikan hanya jika estimasi stok kurang segar, sisa, dan kerugian tidak memburuk. Bobot risiko dan sisa dipakai hanya untuk memilih rencana, tanpa menambah kerugian yang dilaporkan.</p>
           <p>100 pengulangan × 48 siklus dengan kalender dan anggaran yang sama. Kerugian mencakup sisa lima produk cepat rusak, biaya simpan produk lain dan margin yang hilang. Rutin menanyakan satu produk bergiliran.</p>
-          <p>Skenario utama memakai peluang salah 15% dan lewati 10%. Gangguan tinggi memakai 35% untuk keduanya. Permintaan independen menghapus hubungan permintaan antarsiklus. Kalender uji dan validasi baru memakai variasi anggaran, pasokan, dan permintaan baru. Anggaran longgar memakai dua kali biaya permintaan rata-rata. Skenario sehari menyamakan periode belanja semua produk. Tanpa ambang, AI selalu bertanya tentang produk dengan nilai informasi tertinggi. Hasil simulasi belum diuji di kantin.</p>
+          <p>Skenario utama memakai peluang salah 15% dan lewati 10%. Gangguan tinggi memakai 35% untuk keduanya. Permintaan independen menghapus hubungan permintaan antarsiklus. Kalender uji, validasi baru, dan uji alokasi memakai variasi anggaran, pasokan, dan permintaan baru. Anggaran longgar memakai dua kali biaya permintaan rata-rata. Skenario sehari menyamakan periode belanja semua produk. Tanpa ambang, AI selalu bertanya tentang produk dengan nilai informasi tertinggi. Hasil simulasi belum diuji di kantin.</p>
         </details>
       </section>
       <details class="advanced"><summary>Evaluasi model bulanan dan klasifikasi</summary>
