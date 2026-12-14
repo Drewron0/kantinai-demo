@@ -1,34 +1,37 @@
-# KantinLens · Apakah bertanya seperlunya lebih efisien?
+# KantinLens · Evaluasi sembilan produk
 
-**Ya, dibanding pertanyaan bergilir dalam simulasi ini.** Kerugian turun 6,7% dan pertanyaan turun 16,7%. Frekuensi kekurangan stok naik 3,08 poin persentase. Belum ada pengujian lapangan.
+**Strategi adaptif mengurangi interaksi, tetapi belum mengalahkan biaya strategi selalu tanya roti.** Pada kondisi utama, adaptif menghindari 7 dari 48 pertanyaan dengan tambahan kerugian rata-rata Rp813 per siklus. Jika satu interaksi dianggap membebani pemilik lebih dari sekitar Rp5.600, pengurangan interaksi ini sepadan secara ekonomi. Nilai waktu pengguna belum diukur.
 
-| Strategi | Rugi / siklus | Roti sisa / siklus | Produk kekurangan stok | Pertanyaan / 48 sesi |
+| Strategi | Rugi / siklus | Sisa cepat rusak (unit) | Stok kurang | Tanya / 48 sesi |
 |---|---:|---:|---:|---:|
-| Nota saja | Rp82.564 | 0,60 | 39,02% | 0 |
-| Rutin bergiliran | Rp79.553 | 0,56 | 38,99% | 48 |
-| Adaptif | Rp74.212 | 0,39 | 42,07% | 40 |
+| Nota saja | Rp171.042 | 2,30 | 54,60% | 0 |
+| Rutin bergiliran | Rp167.997 | 2,37 | 54,57% | 48 |
+| Adaptif | Rp159.517 | 2,00 | 55,64% | 41 |
+| Selalu roti | Rp158.704 | 1,98 | 55,79% | 48 |
 
-**Pembanding tambahan.** Semua pertanyaan adaptif terpilih untuk roti. Selalu menanyakan roti menghasilkan kerugian Rp73.134 per siklus. Adaptif melewatkan delapan pertanyaan dengan tambahan biaya rata-rata Rp1.078 per siklus. Belum terbukti bahwa pemilihan produk secara dinamis lebih bermanfaat di kantin dengan satu produk mudah rusak.
+Adaptif menghemat 6,7% dibanding nota saja dan 5,0% dibanding rutin. Dibanding rutin, frekuensi stok kurang naik 1,07 poin persentase. Angka kekurangan yang tinggi perlu diperbaiki sebelum uji operasional. Model memberi bobot kerugian sisa segar 100% harga beli dan kehilangan margin hanya 30%, sehingga cenderung membeli sedikit.
 
-## Implementasi
+## Apakah pemilihan produk adaptif berguna?
 
-- Lima produk dari katalog. Model memakai laju kulakan demo ditambah hingga tiga interval pembelian per produk (Senin–Jumat, jeda maksimal 30 hari), harga dan jumlah terakhir dari nota yang cocok. Barang lain tetap berlabel demo. Ukuran lot pembelian adalah asumsi katalog. Riwayat pembelian hanya proksi permintaan.
-- Model menguji 11 tingkat permintaan sebelumnya (50–150% estimasi). Stok layak pakai diperkirakan dari pembelian terakhir dikurangi permintaan sebelumnya, minimal nol. Sisa hingga 25% dianggap sedikit. Permintaan berikutnya berpeluang 50% mengikuti periode sebelumnya, selebihnya memakai tiga skenario. Jawaban berbobot 85% jika cocok, 5% per kategori lain. Posterior Bayesian berlaku untuk keputusan saat ini.
-- Pencarian kombinasi pak utuh membuang kombinasi yang lebih mahal tanpa penurunan kerugian. Biaya per unit sisa diasumsikan 100% harga beli untuk roti dan 3–8% untuk produk tahan lama. Kekurangan dikenai margin hilang 30% harga beli. Anggaran adalah batas keras.
-- Nilai informasi = kerugian minimum awal dikurangi rata-rata kerugian minimum setelah tiap kemungkinan jawaban, dibobot peluangnya. Ajukan maksimal satu pertanyaan di atas Rp10.000. Lewati mempertahankan rencana awal. Ambang eksploratif dinaikkan setelah Rp2.000 terlalu sering memicu pertanyaan. Parameter belum dikalibrasi pada pengguna.
+Semua 41 pertanyaan utama menyasar roti. Dari sembilan strategi yang selalu menanyakan satu produk tertentu, roti termurah, disusul nasi ayam (Rp166.808). Selisih biaya adaptif terhadap selalu roti sekitar Rp539–1.086 per siklus pada interval 95% bersyarat atas kalender simulasi.
 
-## Replikasi dan batas bukti
+| Uji tambahan | Nota saja | Rutin | Adaptif | Selalu roti |
+|---|---:|---:|---:|---:|
+| Banyak gangguan | Rp171.042 | Rp170.249 | Rp167.252 | Rp167.015 |
+| Permintaan independen | Rp159.211 | Rp160.577 | Rp159.928 | Rp160.158 |
+| Utama tanpa ambang | Rp171.042 | Rp167.997 | Rp158.704 | Rp158.704 |
+| Semua produk satu hari | Rp121.729 | Rp119.565 | Rp121.729 | Rp116.729 |
+| Satu hari tanpa ambang | Rp121.729 | Rp119.565 | Rp116.278 | Rp116.729 |
 
-Jalankan `python -m src.evaluate_adaptive` lalu `python -m pytest -q`. Angka lengkap ada di [JSON](data/adaptive_results.json). Simulasi menggunakan 48 konteks tetap (4 per bulan, seed 25122026) dan 100 pengulangan berpasangan (seed 1000–1099) per skenario. Anggaran, harga, stok awal, permintaan tersembunyi, dan kemungkinan jawaban sama untuk semua strategi. Hanya evaluator melihat permintaan aktual. Titik awal rotasi produk berganti tiap pengulangan.
+Pada horizon satu hari, ambang Rp10.000 membuat AI melewatkan semua sesi. Tanpa ambang, AI memilih roti 40 kali, nasi ayam 7 kali dan nasi kuning sekali. Penghematan terhadap selalu roti hanya Rp451 (0,39%, interval 95% Rp130–771) dengan jumlah pertanyaan sama. Sisa rata-rata sedikit lebih tinggi (1,82 vs 1,77). Ini uji eksploratif. Aplikasi tetap memakai ambang Rp10.000.
 
-Setiap konteks merupakan keputusan independen. Jumlah pembelian per hari pada kalender sintetis menjadi pusat distribusi permintaan dan estimasi awal bersama. Simulasi menguji kebijakan bertanya dan alokasi belanja. Akurasi OCR, estimasi dari nota riil, perubahan stok lintas siklus dan waktu input belum terukur. Roti sisa diasumsikan terbuang. Kekurangan adalah persentase pasangan produk–siklus dengan permintaan melebihi persediaan.
+**Rekomendasi** — Pertahankan strategi tetap sebagai pembanding. Ukur waktu menjawab, margin sesungguhnya, stok habis sebelum jam istirahat terakhir dan sisa per produk. Uji ambang berdasarkan biaya interaksi pada kantin dan periode terpisah, dengan batas minimum ketersediaan barang.
 
-| Skenario | Nota saja | Rutin | Adaptif |
-|---|---:|---:|---:|
-| Utama, 15% salah dan 10% lewati | Rp82.564 | Rp79.553 | Rp74.212 |
-| Gangguan, 35% salah dan 35% lewati | Rp82.564 | Rp81.564 | Rp80.629 |
-| Permintaan independen, tingkat kesalahan utama | Rp71.580 | Rp71.405 | Rp70.182 |
+## Metode dan asumsi
 
-Dua skenario pertama memakai peluang 70% bahwa pola permintaan berlanjut. Pada skenario independen, roti sisa adaptif naik ke 0,36 dibanding 0,25 pada nota saja. Interval 95% penghematan adaptif terhadap rutin dalam skenario utama adalah Rp4.561–6.121 per siklus berdasarkan variasi antarpengulangan dengan konteks tetap. Interval ini tidak mencakup kesalahan asumsi atau variasi antarkantin.
+- Katalog awal mencakup roti, wafer, susu UHT, air mineral dan teh gelas. Nasi ayam, nasi kuning, risol sayur dan buah potong memakai harga dan volume harian sintetis di `src/adaptive.py`. Keempat menu dipesan per lima unit untuk satu hari. Sisa sebelumnya memberi sinyal permintaan dan tidak bisa dijual kembali. Produk lama memakai dua atau tiga hari sesuai kalender. Roti bisa membawa sisa awal layak jual. Semua sisa roti dan empat menu segar pada akhir siklus dianggap terbuang. Produk lain dikenai biaya simpan 3–8%.
+- Model menguji 11 tingkat permintaan sebelumnya dan memperkirakan permintaan berikutnya dengan campuran 50% pola sebelumnya dan 50% tiga skenario. Pembaruan Bayesian mengasumsikan peluang jawaban tepat 85%. Pencarian kombinasi pak utuh meminimalkan kerugian dengan batas anggaran. Pertanyaan dipilih berdasarkan penurunan ekspektasi kerugian setelah jawaban, maksimal satu tiap sesi.
+- Setiap skenario memakai 48 konteks tetap (empat per bulan, seed 25122026) × 100 pengulangan berpasangan (seed 1000–1099). Semua strategi menerima kondisi dan kemungkinan jawaban yang sama. Rutin berganti produk setiap sesi. Salah jawab 15% dan lewati 10%, masing-masing 35% saat banyak gangguan. Peluang pola permintaan berlanjut 70%, atau nol pada uji independen. Stok kurang adalah persentase pasangan produk–siklus dengan permintaan melebihi persediaan.
+- Siklus independen memakai laju kulakan sintetis sebagai pusat permintaan sekaligus estimasi awal. Interval memakai selisih rata-rata berpasangan antarulangan. Hasil belum mengukur akurasi OCR, perilaku pengguna, atau dampak nyata. Bandingkan strategi dalam skenario yang sama karena volume dan periode berbeda.
 
-**Uji berikutnya.** Tim mengamati stok, sisa dan waktu interaksi pada hari sampel di kantin dengan beberapa produk cepat rusak. Bandingkan dengan kebiasaan pemilik dan pertanyaan tetap tentang produk paling berisiko. Ukur penggunaan ulang sukarela serta tingkat stok habis sebelum istirahat terakhir.
+Jalankan `python -m src.evaluate_adaptive` dan `python -m pytest -q`. [Hasil lengkap](data/adaptive_results.json) memuat semua pembanding tetap, interval penghematan dan frekuensi pertanyaan.

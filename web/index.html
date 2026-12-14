@@ -51,7 +51,7 @@
       <div class="shop-grid">
         <aside>
           <form id="constraints">
-            <label>Anggaran (Rp)<input id="cash" required type="number" min="0" max="5000000" value="750000"></label>
+            <label>Anggaran (Rp)<input id="cash" required type="number" min="0" max="5000000" value="1600000"></label>
             <label>Hari buka<select id="horizon"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
             <button aria-label="Hitung ulang" title="Hitung ulang"></button>
           </form>
@@ -326,8 +326,8 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
         <div id="comparison"></div>
         <details><summary>Metode dan batasan</summary>
           <p id="breadOnly"></p>
-          <p>100 pengulangan × 48 siklus dengan kalender dan anggaran yang sama. Kerugian mencakup roti sisa, biaya simpan produk lain dan margin yang hilang. Kekurangan dihitung per produk per siklus.</p>
-          <p>Skenario utama memakai peluang salah 15% dan lewati 10%. Gangguan tinggi memakai 35% untuk keduanya. Permintaan independen menghapus hubungan permintaan antarsiklus. Hasil simulasi belum diuji di kantin.</p>
+          <p>100 pengulangan × 48 siklus dengan kalender dan anggaran yang sama. Kerugian mencakup sisa lima produk cepat rusak, biaya simpan produk lain dan margin yang hilang. Rutin menanyakan satu produk bergiliran. Kekurangan dihitung per produk per siklus.</p>
+          <p>Skenario utama memakai peluang salah 15% dan lewati 10%. Gangguan tinggi memakai 35% untuk keduanya. Permintaan independen menghapus hubungan permintaan antarsiklus. Skenario sehari menyamakan periode belanja semua produk. Tanpa ambang, AI selalu bertanya tentang produk dengan nilai informasi tertinggi. Hasil simulasi belum diuji di kantin.</p>
         </details>
       </section>
       <details class="advanced"><summary>Evaluasi model bulanan dan klasifikasi</summary>

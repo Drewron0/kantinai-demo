@@ -3,8 +3,30 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from math import ceil
 
+# Daily delivery only. Synthetic prices and demand, not survey data.
+# Name, cost per piece, daily units from July to June.
+DAILY = {
+    "NASI_AYAM": ("Nasi ayam", 10000, [30, 35, 24, 38, 33, 19, 30, 36, 26, 34, 40, 20]),
+    "NASI_KUNING": ("Nasi kuning", 7000, [34, 42, 40, 35, 39, 22, 43, 35, 38, 40, 32, 25]),
+    "RISOL": ("Risol sayur", 3000, [42, 48, 35, 43, 50, 32, 45, 48, 38, 42, 50, 32]),
+    "BUAH": ("Buah potong", 5000, [28, 35, 32, 38, 33, 20, 28, 32, 30, 28, 36, 18]),
+}
+
+
+def shopping_skus(skus):
+    """Extend the short-cycle catalogue without altering monthly benchmarks."""
+    calendar = skus[0]["history"]
+    fresh = []
+    for key, (name, price, rates) in DAILY.items():
+        history = [dict(active_days=h["active_days"], unit_price=price,
+                        qty=rate * h["active_days"]) for rate, h in zip(rates, calendar, strict=True)]
+        fresh.append(dict(daily_menu=True, sku_id=key, name=name, unit_cost_rp=price, history=history))
+    return skus + fresh
+
+
 # Name, order lot in pieces, cost fraction lost on surplus.
 CATALOG = {
+    **{key: (name, 5, 1.) for key, (name, _, _) in DAILY.items()},
     "RTI_GND": ("Roti gandum", 1, 1.0),
     "SSU_UHT": ("Susu UHT", 12, .08),
     "BENG_WFR": ("Wafer cokelat", 20, .05),
@@ -32,7 +54,7 @@ class Item:
             signal = (0 if previous > self.supply else 1 if not left else
                       2 if left <= self.supply / 4 else 3)
             for future in (previous, self.demand * .65, self.demand, self.demand * 1.35):
-                yield round(future) - left, signal
+                yield round(future) - (0 if self.key in DAILY else left), signal
 
 
 def from_ledger(skus, records, days):
@@ -65,11 +87,11 @@ def from_ledger(skus, records, days):
         base = sum(h["qty"] for h in hist) / sum(h["active_days"] for h in hist)
         recent = rates[-3:]
         rate = (base + sum(recent)) / (1 + len(recent))
-        qty, price = round(base * 3), sku["unit_cost_rp"]
+        qty, price = round(base * (1 if key in DAILY else 3)), sku["unit_cost_rp"]
         if dates:
             qty, total = by_date[dates[-1]]
             price = max(1, round(total / qty))
-        items.append(Item(key, rate * days, round(qty), int(price), len(dates)))
+        items.append(Item(key, rate * (1 if key in DAILY else days), round(qty), int(price), len(dates)))
     return items
 
 
@@ -132,7 +154,7 @@ def decisions(items, budget):
 
 
 def recommend(skus, records, body):
-    budget, days = int(body.get("budget", 750000)), int(body.get("days", 3))
+    budget, days = int(body.get("budget", 1600000)), int(body.get("days", 3))
     if not 0 <= budget <= 5000000 or not 1 <= days <= 5:
         raise ValueError("Periksa anggaran dan hari buka.")
     items = from_ledger(skus, records, days)
@@ -148,5 +170,5 @@ def recommend(skus, records, body):
                 question=None if top is None else items[top].key,
                 value=0 if top is None else round(values[top]),
                 rows=[dict(key=i.key, name=CATALOG[i.key][0], pack=CATALOG[i.key][1],
-                           price=i.price, supply=i.supply, scans=i.scans, qty=q, before=b)
+                           daily=i.key in DAILY, price=i.price, supply=i.supply, scans=i.scans, qty=q, before=b)
                       for i, q, b in zip(items, plan[2], base[2])])

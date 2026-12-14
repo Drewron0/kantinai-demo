@@ -54,5 +54,18 @@
       {"raw_text": "MNYK GRG FILMA 2L 1 PCH @35500", "line_total": 35500, "ocr_confidence": 0.94},
       {"raw_text": "TEH GLAS 350ML 4 DUS 24PCS @58000", "line_total": 232000, "ocr_confidence": 0.96}
     ]
+  },
+  {
+    "id": "NOTA-05",
+    "title": "Titipan makanan segar",
+    "description": "Pesanan harian nasi bungkus, risol dan buah potong.",
+    "merchant": "DAPUR SEKOLAH",
+    "date": "2026-10-16",
+    "lines": [
+      {"raw_text": "NASI AYAM 35 PCS @10000", "line_total": 350000, "ocr_confidence": 0.98},
+      {"raw_text": "NASI KUNING 40 PCS @7000", "line_total": 280000, "ocr_confidence": 0.96},
+      {"raw_text": "RISOL SAYUR 45 PCS @3000", "line_total": 135000, "ocr_confidence": 0.97},
+      {"raw_text": "BUAH POTONG 30 PCS @5000", "line_total": 150000, "ocr_confidence": 0.97}
+    ]
   }
 ]

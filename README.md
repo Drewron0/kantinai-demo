@@ -4,6 +4,8 @@ Prototipe sistem kecerdasan buatan untuk pengelolaan stok dan pengadaan **kantin
 
 ## Belanja adaptif
 
+Katalog belanja berisi sembilan produk. Pilih **Pindai → Contoh → NOTA-05** untuk mencoba nasi ayam, nasi kuning, risol sayur, dan buah potong. Empat menu ini dihitung untuk satu hari, terlepas dari horizon produk lain. Anggaran contoh Rp1.600.000.
+
 Buka **Belanja**, pilih anggaran dan hari buka, lalu tekan panah. Coba *Habis lebih awal* dan *Sisa banyak* lewat **Ubah jawaban**. **Pindai → Contoh → Pindai Nota → Lihat daftar belanja** memperbarui produk yang cocok. Foto di luar contoh membutuhkan Gemini Vision atau transkripsi teks. Sesi nota berada di memori server demo, jawaban di tab browser. Tab Bulanan adalah simulasi terpisah.
 
 [Metode, hasil simulasi, dan batasan](EVALUASI.md) · Jalankan `python -m src.evaluate_adaptive` untuk memperbarui hasil, lalu mulai ulang server.

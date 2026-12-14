@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import unquote, urlparse
 
-from src.adaptive import recommend
+from src.adaptive import recommend, shopping_skus
 from src.benchmarks import run_all_benchmarks
 from src.hmm_forecaster import analyze_calendar_and_forecast
 from src.kb_planner import generate_three_procurement_paths
@@ -47,6 +47,8 @@ class AppState:
         self.samples: List[Dict[str, Any]] = json.loads((DATA_DIR / "sample_receipts.json").read_text(encoding="utf-8"))
         self.annotated_skus: List[Dict[str, str]] = json.loads((DATA_DIR / "annotated_skus.json").read_text(encoding="utf-8"))
         self.calendar_skus_base: List[Dict[str, Any]] = json.loads((DATA_DIR / "school_calendar_12m.json").read_text(encoding="utf-8"))["skus"]
+
+        self.shopping_catalog = shopping_skus(self.calendar_skus_base)
 
         # Bangun model ML & cache benchmark saat startup agar respons API instan.
         self.classifier = MultiOutputCanteenClassifier(self.annotated_skus, model_type="nb")
@@ -188,7 +190,7 @@ class AppState:
             }
 
         # Tahap NLP Normalizer -> Harga Satuan & Shrinkflation -> Multi-Output ML Classifier -> Kantin Sehat & FOL.
-        norm_objs = normalize_receipt_lines([l.to_dict() for l in payload.lines], self.calendar_skus_base)
+        norm_objs = normalize_receipt_lines([l.to_dict() for l in payload.lines], self.shopping_catalog)
         anomalies = detect_price_and_shrinkflation(norm_objs, self.calendar_skus_base)
         norm_dicts = [n.to_dict() for n in norm_objs]
         classified_items = self.classifier.classify_items(norm_dicts)
@@ -316,7 +318,7 @@ class KantinLensHandler(BaseHTTPRequestHandler):
 
         try:
             if path == "/api/shopping":
-                self._send_json(recommend(APP_STATE.calendar_skus_base, APP_STATE.scanned_receipts, body))
+                self._send_json(recommend(APP_STATE.shopping_catalog, APP_STATE.scanned_receipts, body))
                 return
 
             if path == "/api/scan":

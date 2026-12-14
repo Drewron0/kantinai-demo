@@ -3,6 +3,10 @@ const el = id => document.getElementById(id);
 const paths = {
   scan: "M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 12h18",
   arrow: "M4 12h16m-6-6 6 6-6 6",
+  NASI_AYAM: "M2 11h20c-2 12-18 12-20 0ZM5 11a7 7 0 0 1 14 0M8 21h8M10 7h1m3 1h1",
+  NASI_KUNING: "M2 16h20l-4 4H6ZM5 16 11 4h2l6 12M9 9h6",
+  RISOL: "M4 14 14 4q6-2 6 5L9 20q-7 1-5-6ZM4 14q6 0 5 6M14 4q5 0 6 5",
+  BUAH: "M3 8h18l-3 13H6ZM8 8V4h5v4M15 8l4-6M5 13h14",
   RTI_GND: "M5 20V11C0 9 3 4 7 4h10c4 0 7 5 2 7v9Z M9 9h.1m5 4h.1M9 16h.1",
   SSU_UHT: "M6 21V8l3-5h7l3 5v13ZM6 8h13M13 21V8l3-5M9 3v-1h7v1",
   BENG_WFR: "M4 6h16v12H4zM4 10h16M4 14h16M9 6v4m6 4v4",
@@ -39,8 +43,8 @@ async function shopping(choice) {
     if (choice) sessionStorage.setItem("kantinAnswer", JSON.stringify({signature, ...choice}));
     const item = plan.rows.find(r => r.key === plan.question);
     const count = plan.rows.filter(r => r.scans).length;
-    el("source").textContent = count === 5 ? "5 produk memakai nota" : count ? `${count} dari 5 produk memakai nota · Sisanya data demo`
-      : ledger.length ? "Belum ada produk yang cocok · Data demo" : "Data demo · 5 produk";
+    el("source").textContent = count === plan.rows.length ? "Semua produk memakai nota" : count ? `${count} dari ${plan.rows.length} produk memakai nota · Sisanya data demo`
+      : ledger.length ? "Belum ada produk yang cocok · Data demo" : `Data demo · ${plan.rows.length} produk`;
     const card = el("prompt");
     if (item && answer === undefined) {
       card.innerHTML = `<small>Opsional · ${item.scans ? "Nota terakhir" : "Contoh"}</small>
@@ -61,12 +65,12 @@ async function shopping(choice) {
         <span>Sisa anggaran<br><strong>${formatRp(budget-plan.total)}</strong></span></div>
       <meter aria-label="Anggaran terpakai" max="${budget || 1}" value="${plan.total}"></meter>
       ${plan.rows.map(r => `<div class="entry">
-          <i>${glyph(r.key)}</i><div><b>${r.name}</b><small>${formatRp(r.price)}/pcs · ${r.scans ? "Nota" : "Demo"}</small></div>
+          <i>${glyph(r.key)}</i><div><b>${r.name}</b><small>${r.daily ? "Harian · " : ""}${formatRp(r.price)}/pcs · ${r.scans ? "Nota" : "Demo"}</small></div>
           <div>${r.qty !== r.before ? `<s>${r.before/r.pack}</s> → ` : ""}<b>${r.qty/r.pack}</b>
           <small>${r.pack === 1 ? "pcs" : "pak × " + r.pack}</small></div>
           <strong>${formatRp(r.qty*r.price)}</strong></div>`).join("")}
       <details><summary>Dasar estimasi</summary>
-        <p>Untuk ${days} hari buka. Harga dari nota terbaru jika tersedia. Laju belanja memakai riwayat demo dan maksimal tiga selang kulakan. Sisa stok diperkirakan dari jawaban dan jumlah pembelian terakhir.</p>
+        <p>Produk harian hanya untuk besok, tanpa membawa sisa kemarin. Produk lain untuk ${days} hari buka. Harga dari nota terbaru jika tersedia. Laju belanja memakai riwayat demo dan maksimal tiga selang kulakan. Sisa produk nonharian diperkirakan dari jawaban dan jumlah pembelian terakhir.</p>
         ${plan.rows.map(r => `<p>${r.name} · ${r.supply} pcs ${r.scans ? "di nota terakhir" : "(demo)"}</p>`).join("")}
       </details>`;
     el("cash").oninput = () => {
@@ -86,17 +90,21 @@ function showExperiment() {
   select.onchange = () => {
     const rows = cases[select.value];
     const metrics = [
-      ["Rugi / siklus", r => formatRp(r.loss)],
-      ["Roti sisa / siklus", r => formatNum(r.bread, 2)],
+      ["Rugi (Rp)", r => formatNum(r.loss, 0)],
+      ["Sisa (pcs)", r => formatNum(r.waste, 2)],
       ["Stok kurang", r => formatNum(r.short, 2) + "%"],
-      ["Tanya / sesi", r => formatNum(r.asked, 2)],
+      ["Tanya/sesi", r => formatNum(r.asked, 2)],
     ];
     el("comparison").innerHTML = `<table><thead><tr><th>Metrik</th>
       ${rows.map(r => `<th>${r.name}</th>`).join("")}</tr></thead><tbody>
       ${metrics.map(([label, value]) => `<tr><th>${label}</th>
         ${rows.map(r => `<td>${value(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    el("breadOnly").textContent = "Pertanyaan adaptif hanya terpilih untuk roti. Jika selalu bertanya soal roti, kerugian rata-rata " +
-      formatRp(state.appData.experiment.bread_only_loss[select.value]) + " per siklus.";
+    const {questions, fixed} = state.appData.experiment;
+    const best = [...fixed[select.value]].sort((a,b) => a.loss - b.loss)[0];
+    const picks = Object.entries(questions[select.value]).filter(([, n]) => n)
+      .map(([label, n]) => label + " " + n + "×").join(" · ");
+    el("breadOnly").textContent = picks + ". Strategi tetap termurah dari sembilan produk memakai " +
+      best.name.toLowerCase() + " (" + formatRp(best.loss) + "/siklus).";
   };
   select.onchange();
 }

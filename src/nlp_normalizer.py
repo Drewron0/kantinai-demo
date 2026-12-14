@@ -191,6 +191,11 @@ GENERIC_MATCH_STOPWORDS = {
 
 def match_catalog_sku(expanded_name: str, catalog_skus: List[Dict[str, Any]]) -> Optional[str]:
     """Cocokkan nama produk hasil normalisasi ke SKU kalender historis berdasarkan kemiripan token inti."""
+    # Preserve distinguishing words such as "kuning" in complete menu names.
+    words = set(re.findall(r"[a-z]+", expanded_name.lower()))
+    for sku in catalog_skus:
+        if sku.get("daily_menu") and set(sku["name"].lower().split()) <= words:
+            return sku["sku_id"]
     tokens_item = {
         t for t in re.findall(r"[a-z]+", expanded_name.lower())
         if len(t) >= 3 and t not in GENERIC_MATCH_STOPWORDS
@@ -198,6 +203,8 @@ def match_catalog_sku(expanded_name: str, catalog_skus: List[Dict[str, Any]]) ->
     best_id: Optional[str] = None
     best_overlap = 0
     for sku in catalog_skus:
+        if sku.get("daily_menu"):
+            continue
         tokens_sku = {
             t for t in re.findall(r"[a-z]+", sku["name"].lower())
             if len(t) >= 3 and t not in GENERIC_MATCH_STOPWORDS

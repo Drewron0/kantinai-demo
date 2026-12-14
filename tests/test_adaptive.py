@@ -2,11 +2,12 @@ import json
 from itertools import product
 import pytest
 
-from src.adaptive import (Item, decisions, from_ledger, options, prior, recommend,
+from src.nlp_normalizer import normalize_receipt_lines
+from src.adaptive import (CATALOG, DAILY, shopping_skus, Item, decisions, from_ledger, options, prior, recommend,
                           solve, updates)
 from src.evaluate_adaptive import ROOT, evaluate
 
-SKUS = json.loads((ROOT / "data/school_calendar_12m.json").read_text())["skus"]
+SKUS = shopping_skus(json.loads((ROOT / "data/school_calendar_12m.json").read_text())["skus"])
 
 
 def test_posterior_and_exact_budget():
@@ -30,7 +31,7 @@ def test_one_question_changes_plan():
     plans = [recommend(SKUS, [], dict(key=key, answer=i)) for i in range(4)]
     assert plans[0]["rows"] != plans[-1]["rows"]
     for result in plans:
-        assert result["total"] <= 750000
+        assert result["total"] <= 1600000
         assert all(r["qty"] % r["pack"] == 0 for r in result["rows"])
     assert recommend(SKUS, [], dict(answer=None)) == plan
     with pytest.raises(ValueError):
@@ -47,9 +48,22 @@ def test_scan_dates_and_latest_price():
     assert bread.demand == pytest.approx((from_ledger(SKUS, [], 3)[0].demand + 36) / 2)
 
 
+def test_daily_menu():
+    sample = json.loads((ROOT / "data/sample_receipts.json").read_text(encoding="utf8"))[-1]
+    rows = normalize_receipt_lines(sample["lines"], SKUS)
+    assert [r.matched_sku_id for r in rows] == list(DAILY)
+    assert [r.qty_std for r in rows] == [35, 40, 45, 30]
+    one, five = (from_ledger(SKUS, [], d) for d in (1, 5))
+    assert all(a.demand == b.demand for a, b in zip(one, five) if a.key in DAILY)
+    assert min(n for n, _ in Item("BUAH", 20, 50, 5000).outcomes()) == 10
+
+
 def test_report_matches_simulation():
     report = evaluate()
     assert report == json.loads((ROOT / "data/adaptive_results.json").read_text())
-    for none, routine, adaptive in report["results"].values():
+    for name, (none, routine, adaptive, bread) in report["results"].items():
+        assert sum(report["questions"][name].values()) == report["cycles"]
+        assert len(report["fixed"][name]) == len(CATALOG)
+        assert bread["loss"] == report["fixed"][name][0]["loss"]
         assert none["asked"] == 0 and routine["asked"] == 1
         assert 0 <= adaptive["asked"] <= 1
