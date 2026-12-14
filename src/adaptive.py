@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 from math import ceil
+from bisect import bisect_right
+from collections import defaultdict
 
 # Daily delivery only. Synthetic prices and demand, not survey data.
 # Name, cost per piece, daily units from July to June.
@@ -34,8 +36,11 @@ CATALOG = {
     "TEH_GLS": ("Teh gelas", 24, .04),
 }
 ANSWERS = ("Habis lebih awal", "Habis pas", "Sisa sedikit", "Sisa banyak")
-THRESHOLD = 10000
+THRESHOLD = 9000
+LEGACY_THRESHOLD = 10000
 MARGIN = .30
+# Planning preference, never counted as actual money lost in the simulator.
+SHORTAGE_WEIGHT = 10000
 
 
 @dataclass(frozen=True)
@@ -101,6 +106,21 @@ def prior(item):
             zip(outcomes, [3, 1, 1, 1] * 11)]
 
 
+def predictive(item):
+    """Smooth demand over adjacent levels instead of concentrating mass at the mean."""
+    mass = defaultdict(float)
+    for step in range(19):
+        prev = round(item.demand * (.55 + step * .05))
+        left = max(0, item.supply - prev)
+        signal = 0 if prev > item.supply else 1 if not left else 2 if left <= item.supply / 4 else 3
+        carry = 0 if item.key in DAILY else left
+        for change in (-.12, -.06, 0, .06, .12):
+            mass[round(prev * (1 + change)) - carry, signal] += .6 / (19 * 5)
+        for level in range(19):
+            mass[round(item.demand * (.55 + level * .05)) - carry, signal] += .4 / (19 * 19)
+    return [(n, s, p) for (n, s), p in mass.items()]
+
+
 def updates(distribution):
     for answer in range(4):
         joint = [(n, s, p * (.85 if s == answer else .05)) for n, s, p in distribution]
@@ -108,18 +128,23 @@ def updates(distribution):
         yield probability, [(n, s, w / probability) for n, s, w in joint]
 
 
-def options(item, distribution, budget):
+def options(item, distribution, budget, weight=0):
     _, lot, penalty = CATALOG[item.key]
     needs = [n for n, _, _ in distribution]
     limit = min(max(0, ceil(max(needs) / lot)), budget // (lot * item.price))
+    best = float("inf")
     for packs in range(limit + 1):
         q = packs * lot
         loss = sum(w * max((n - q) * MARGIN, (q - n) * penalty)
                    for n, _, w in distribution)
-        yield q * item.price, loss * item.price, q
+        risk = sum(w for n, _, w in distribution if n > q)
+        score = loss * item.price + weight * risk
+        if score < best:
+            yield q * item.price, score, q
+            best = score
 
 
-def solve(groups, budget):
+def frontier_for(groups, budget):
     """Exact multiple-choice knapsack. Drop dominated partial baskets."""
     frontier = [(0, 0., ())]
     for choices in groups:
@@ -132,25 +157,45 @@ def solve(groups, budget):
             if candidate[1] < best:
                 best = candidate[1]
                 frontier.append(candidate)
-    return frontier[-1]
+    return frontier
 
 
-def decisions(items, budget):
-    groups = [list(options(item, prior(item), budget)) for item in items]
+def solve(groups, budget):
+    return frontier_for(groups, budget)[-1]
+
+
+def decisions(items, budget, weight=SHORTAGE_WEIGHT, legacy=False, previous=None):
+    if legacy:
+        weight = 0
+    distributions = [prior(i) if legacy else predictive(i) for i in items]
+    groups = [list(options(i, d, budget, weight)) for i, d in zip(items, distributions)]
     base = solve(groups, budget)
     branches, values = [], []
     for i, item in enumerate(items):
+        # Only one product's posterior changes. Reuse the other products' frontier.
+        others = frontier_for(groups[:i] + groups[i+1:], budget)
+        costs = [x[0] for x in others]
         expected, plans = 0., []
-        for probability, posterior in updates(prior(item)):
-            changed = groups.copy()
-            changed[i] = list(options(item, posterior, budget))
-            plan = solve(changed, budget)
-            expected += probability * plan[1]
-            plans.append(plan)
+        for probability, posterior in updates(distributions[i]):
+            candidates = []
+            for spend, score, qty in options(item, posterior, budget, weight):
+                cost, rest, basket = others[bisect_right(costs, budget-spend) - 1]
+                candidates.append((score + rest, spend + cost, basket[:i] + (qty,) + basket[i:]))
+            score, spend, basket = min(candidates)
+            expected += probability * score
+            plans.append((spend, score, basket))
         branches.append(plans)
         values.append(max(0, base[1] - expected))
     top = max(range(len(items)), key=values.__getitem__)
-    return base, branches, values, top if values[top] > THRESHOLD else None
+    threshold = LEGACY_THRESHOLD if legacy else THRESHOLD
+    question = top if values[top] > threshold else None
+    if not legacy and question is not None:
+        # Never add an interaction where the previous policy would have stayed silent.
+        if previous is None:
+            previous = decisions(items, budget, legacy=True)
+        if previous[3] is None:
+            question = None
+    return base, branches, values, question
 
 
 def recommend(skus, records, body):
@@ -166,7 +211,7 @@ def recommend(skus, records, body):
                 type(answer) is not int or answer not in range(4)):
             raise ValueError("Rencana berubah. Muat ulang.")
         plan = branches[top][answer]
-    return dict(total=plan[0], before=base[0], answers=ANSWERS,
+    return dict(threshold=THRESHOLD, total=plan[0], before=base[0], answers=ANSWERS,
                 question=None if top is None else items[top].key,
                 value=0 if top is None else round(values[top]),
                 rows=[dict(key=i.key, name=CATALOG[i.key][0], pack=CATALOG[i.key][1],

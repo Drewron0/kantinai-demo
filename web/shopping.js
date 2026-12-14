@@ -33,12 +33,19 @@ async function shopping(choice) {
   const budget = Number(el("cash").value);
   const days = Number(el("horizon").value);
   const ledger = state.appData.ledger.receipts;
-  const signature = JSON.stringify([budget, days, ledger.map(r => r.receipt.metadata_checksum)]);
+  const signature = JSON.stringify([new Date().toDateString(), ledger.map(r => r.receipt.metadata_checksum)]);
   const saved = JSON.parse(sessionStorage.getItem("kantinAnswer") || "null");
-  const response = choice || (saved?.signature === signature ? saved : {});
-  const {key, answer} = response;
+  let answer = choice?.answer;
   try {
-    const plan = await apiPost("/api/shopping", {budget, days, key, answer});
+    let plan = await apiPost("/api/shopping", {budget, days, ...choice});
+    if (id !== requestId) return;
+    // A change of budget or horizon doesn't invalidate an observation about the last order.
+    if (!choice && saved?.signature === signature && plan.question) {
+      answer = saved.key === plan.question ? saved.answer : null;
+      if (answer !== null) {
+        plan = await apiPost("/api/shopping", {budget, days, key: saved.key, answer});
+      }
+    }
     if (id !== requestId) return;
     if (choice) sessionStorage.setItem("kantinAnswer", JSON.stringify({signature, ...choice}));
     const item = plan.rows.find(r => r.key === plan.question);
@@ -52,7 +59,7 @@ async function shopping(choice) {
         <div class="answers">${plan.answers.map((label,i) =>
           `<button data-index="${i}">${label}</button>`).join("")}</div>
         <button class="skip">Lewati</button>
-        <details><summary>Mengapa ditanya?</summary>Perkiraan manfaat jawaban ${formatRp(plan.value)}. Ambang pertanyaan Rp10.000.</details>`;
+        <details><summary>Mengapa ditanya?</summary>Jawaban bisa mengubah jumlah belanja. Skor manfaat ${formatNum(plan.value, 0)} melewati ambang ${formatNum(plan.threshold, 0)}. Skor mencakup risiko kehabisan stok.</details>`;
       card.querySelectorAll("button").forEach(b => b.onclick = () =>
         shopping({key:item.key, answer:b.dataset.index === undefined ? null : Number(b.dataset.index)}));
     } else {
@@ -92,6 +99,7 @@ function showExperiment() {
     const metrics = [
       ["Rugi (Rp)", r => formatNum(r.loss, 0)],
       ["Sisa (pcs)", r => formatNum(r.waste, 2)],
+      ["Terpenuhi", r => formatNum(r.fill, 2) + "%"],
       ["Stok kurang", r => formatNum(r.short, 2) + "%"],
       ["Tanya/sesi", r => formatNum(r.asked, 2)],
     ];
@@ -99,7 +107,9 @@ function showExperiment() {
       ${rows.map(r => `<th>${r.name}</th>`).join("")}</tr></thead><tbody>
       ${metrics.map(([label, value]) => `<tr><th>${label}</th>
         ${rows.map(r => `<td>${value(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    const {questions, fixed} = state.appData.experiment;
+    const {questions, fixed, comparisons} = state.appData.experiment;
+    const [old, , periodic] = comparisons[select.value];
+    el("policyDetail").textContent = `Adaptif lama · ${formatRp(old.loss)}/siklus, stok kurang ${formatNum(old.short, 2)}%, terpenuhi ${formatNum(old.fill, 2)}%. Roti berkala dengan jumlah pertanyaan yang sama · ${formatRp(periodic.loss)}/siklus, stok kurang ${formatNum(periodic.short, 2)}%.`;
     const best = [...fixed[select.value]].sort((a,b) => a.loss - b.loss)[0];
     const picks = Object.entries(questions[select.value]).filter(([, n]) => n)
       .map(([label, n]) => label + " " + n + "×").join(" · ");

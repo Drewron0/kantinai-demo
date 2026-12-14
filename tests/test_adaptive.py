@@ -3,7 +3,7 @@ from itertools import product
 import pytest
 
 from src.nlp_normalizer import normalize_receipt_lines
-from src.adaptive import (CATALOG, DAILY, shopping_skus, Item, decisions, from_ledger, options, prior, recommend,
+from src.adaptive import (SHORTAGE_WEIGHT, predictive, CATALOG, DAILY, shopping_skus, Item, decisions, from_ledger, options, prior, recommend,
                           solve, updates)
 from src.evaluate_adaptive import ROOT, evaluate
 
@@ -58,6 +58,22 @@ def test_daily_menu():
     assert min(n for n, _ in Item("BUAH", 20, 50, 5000).outcomes()) == 10
 
 
+def test_service_objective_and_posterior_baskets():
+    items = [Item("RTI_GND", 15, 13, 18500), Item("BUAH", 32, 30, 5000)]
+    budget = 300000
+    base, branches, _, _ = decisions(items, budget)
+    distributions = [predictive(i) for i in items]
+    groups = [list(options(i, d, budget, SHORTAGE_WEIGHT)) for i, d in zip(items, distributions)]
+    assert base == solve(groups, budget)
+    for j, dist in enumerate(distributions):
+        assert sum(p for _, _, p in dist) == pytest.approx(1)
+        for k, (_, posterior) in enumerate(updates(dist)):
+            changed = groups.copy()
+            changed[j] = list(options(items[j], posterior, budget, SHORTAGE_WEIGHT))
+            assert branches[j][k][1] == pytest.approx(solve(changed, budget)[1])
+            assert branches[j][k][0] <= budget
+
+
 def test_report_matches_simulation():
     report = evaluate()
     assert report == json.loads((ROOT / "data/adaptive_results.json").read_text())
@@ -67,3 +83,8 @@ def test_report_matches_simulation():
         assert bread["loss"] == report["fixed"][name][0]["loss"]
         assert none["asked"] == 0 and routine["asked"] == 1
         assert 0 <= adaptive["asked"] <= 1
+        old, _, periodic = report["comparisons"][name]
+        assert periodic["asked"] == adaptive["asked"]
+        assert 0 <= adaptive["fill"] <= 100
+        if "tanpa ambang" not in name:
+            assert adaptive["asked"] <= old["asked"]
