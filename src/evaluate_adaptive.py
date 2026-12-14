@@ -26,10 +26,12 @@ def scenarios(skus, daily=False, seed=25122026, ample=False):
             if ample:
                 budget = round(sum(i.demand * i.price for i in items) * 2)
             old = decisions(items, budget, legacy=True)
-            yield items, decisions(items, budget, previous=old), old, budget
+            service = decisions(items, budget, previous=old, service_only=True)
+            yield items, decisions(items, budget, previous=service), (old, service), budget
 
 
 def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
+    old, service = old
     top = plans[3]
     truth = []
     total_demand = 0
@@ -49,7 +51,8 @@ def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
 
     bread = next(i for i, item in enumerate(items) if item.key == "RTI_GND")
     policies = [(plans, q) for q in (None, index % len(items), top, *range(len(items)))]
-    policies.extend([(old, old[3]), (old, bread), (plans, bread if scheduled else None)])
+    policies.extend([(old, old[3]), (old, bread), (plans, bread if scheduled else None),
+                     (service, service[3])])
     for model, question in policies:
         basket = model[0][2]
         if question is not None:
@@ -73,7 +76,7 @@ def episode(items, plans, old, index, rng, error, skip, persistence, scheduled):
 
 def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
     fixed = [CATALOG[i.key][0] for i in cases[0][0]]
-    names = POLICIES + fixed + ["Adaptif lama", "Selalu roti lama", "Roti berkala"]
+    names = POLICIES + fixed + ["Adaptif lama", "Selalu roti lama", "Roti berkala", "Versi sebelumnya"]
     counts = {n: 0 for n in fixed + ["Lewati"]}
     for _, (_, _, _, top), _, _ in cases:
         counts["Lewati" if top is None else fixed[top]] += 1
@@ -81,17 +84,23 @@ def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
     quota = cycles - counts["Lewati"]
     totals = [[0.] * 7 for _ in names]
     diffs = []
+    paired = []
     for seed in range(years):
         rng = Random(seed_start + seed)
         annual = [0.] * len(names)
+        changes = [0., 0.]
         for t, (items, plans, old, _) in enumerate(cases):
             # Evenly spaced bread prompts with the same count; rotate phase by seed.
             scheduled = (t * quota + seed) % cycles < quota
             results = episode(items, plans, old, seed + t, rng, error, skip, persistence, scheduled)
             for j, metrics in enumerate(results):
                 annual[j] += metrics[0]
+                if j in (2, len(names) - 1):
+                    for k in range(2):
+                        changes[k] += metrics[k+1] * (1 if j == 2 else -1)
                 for k, x in enumerate(metrics):
                     totals[j][k] += x
+        paired.append([change / cycles for change in changes])
         diffs.append([(v - annual[2]) / cycles for v in annual])
     rows = []
     fresh = len(DAILY) + 1
@@ -108,8 +117,11 @@ def compare(cases, years, error=.15, skip=.10, persistence=.7, seed_start=1000):
             width = 1.96 * stdev(delta) / years ** .5
             row["saving95"] = [round(mean(delta) + sign * width) for sign in (-1, 1)]
         rows.append(row)
+    for metric, deltas in zip(("waste_delta95", "short_delta95"), zip(*paired)):
+        width = 1.96 * stdev(deltas) / years ** .5
+        rows[2][metric] = [round(mean(deltas) + sign * width, 3) for sign in (-1, 1)]
     return (rows[:3] + [dict(rows[3 + fixed.index("Roti gandum")], name="Selalu roti")],
-            rows[3:-3], counts, rows[-3:])
+            rows[3:-4], counts, rows[-4:])
 
 
 def evaluate(years=100):
@@ -125,6 +137,7 @@ def evaluate(years=100):
     record("Banyak gangguan", primary, error=.35, skip=.35)
     record("Permintaan independen", primary, persistence=0)
     record("Kalender uji", list(scenarios(catalog, seed=81736)), seed_start=3000)
+    record("Validasi baru", list(scenarios(catalog, seed=613704)), seed_start=5000)
     record("Anggaran longgar", list(scenarios(catalog, ample=True)))
     daily = list(scenarios(catalog, daily=True))
     record("Semua satu hari", daily)

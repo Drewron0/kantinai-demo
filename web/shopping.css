@@ -42,6 +42,9 @@ meter::-webkit-meter-optimum-value {background:#459361}
 .entry strong {min-width:100px}
 .entry s {color:#69786e}
 #comparison {overflow:auto;margin-top:16px}
+#comparisonMode {max-width:400px;margin:18px 0 8px}
+#comparisonMode button {min-height:38px;font:inherit;border:1px solid var(--border);background:white}
+#comparisonMode [aria-pressed=true] {background:var(--emerald);color:white}
 #comparison table {white-space:nowrap;width:100%}
 #comparison table {border-collapse:collapse;text-align:right}
 #comparison :is(th,td) {padding:14px 10px;border-bottom:1px solid var(--border)}

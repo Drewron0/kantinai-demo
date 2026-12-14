@@ -40,7 +40,9 @@ THRESHOLD = 9000
 LEGACY_THRESHOLD = 10000
 MARGIN = .30
 # Planning preference, never counted as actual money lost in the simulator.
-SHORTAGE_WEIGHT = 10000
+PREVIOUS_WEIGHT = 10000
+SHORTAGE_WEIGHT = 40000
+WASTE_WEIGHT = 5000
 
 
 @dataclass(frozen=True)
@@ -128,7 +130,7 @@ def updates(distribution):
         yield probability, [(n, s, w / probability) for n, s, w in joint]
 
 
-def options(item, distribution, budget, weight=0):
+def options(item, distribution, budget, weight=0, waste_weight=0):
     _, lot, penalty = CATALOG[item.key]
     needs = [n for n, _, _ in distribution]
     limit = min(max(0, ceil(max(needs) / lot)), budget // (lot * item.price))
@@ -139,14 +141,18 @@ def options(item, distribution, budget, weight=0):
                    for n, _, w in distribution)
         risk = sum(w for n, _, w in distribution if n > q)
         score = loss * item.price + weight * risk
+        if waste_weight and penalty == 1:
+            # Count edible units, independent of price. Durable surplus only incurs holding cost.
+            score += waste_weight * sum(w * (q - n) for n, _, w in distribution if q > n)
         if score < best:
             yield q * item.price, score, q
             best = score
 
 
-def frontier_for(groups, budget):
+def frontier_for(groups, budget, frontier=None):
     """Exact multiple-choice knapsack. Drop dominated partial baskets."""
-    frontier = [(0, 0., ())]
+    if frontier is None:
+        frontier = [(0, 0., ())]
     for choices in groups:
         best = float("inf")
         candidates = sorted((spent + cost, loss + risk, basket + (qty,))
@@ -164,21 +170,26 @@ def solve(groups, budget):
     return frontier_for(groups, budget)[-1]
 
 
-def decisions(items, budget, weight=SHORTAGE_WEIGHT, legacy=False, previous=None):
+def decisions(items, budget, *, legacy=False, service_only=False, previous=None):
+    weight = PREVIOUS_WEIGHT if service_only else SHORTAGE_WEIGHT
+    waste_weight = 0 if legacy or service_only else WASTE_WEIGHT
     if legacy:
         weight = 0
     distributions = [prior(i) if legacy else predictive(i) for i in items]
-    groups = [list(options(i, d, budget, weight)) for i, d in zip(items, distributions)]
-    base = solve(groups, budget)
+    groups = [list(options(i, d, budget, weight, waste_weight)) for i, d in zip(items, distributions)]
+    prefixes = [frontier_for([], budget)]
+    for group in groups:
+        prefixes.append(frontier_for([group], budget, prefixes[-1]))
+    base = prefixes[-1][-1]
     branches, values = [], []
     for i, item in enumerate(items):
         # Only one product's posterior changes. Reuse the other products' frontier.
-        others = frontier_for(groups[:i] + groups[i+1:], budget)
+        others = frontier_for(groups[i+1:], budget, prefixes[i])
         costs = [x[0] for x in others]
         expected, plans = 0., []
         for probability, posterior in updates(distributions[i]):
             candidates = []
-            for spend, score, qty in options(item, posterior, budget, weight):
+            for spend, score, qty in options(item, posterior, budget, weight, waste_weight):
                 cost, rest, basket = others[bisect_right(costs, budget-spend) - 1]
                 candidates.append((score + rest, spend + cost, basket[:i] + (qty,) + basket[i:]))
             score, spend, basket = min(candidates)
@@ -192,7 +203,7 @@ def decisions(items, budget, weight=SHORTAGE_WEIGHT, legacy=False, previous=None
     if not legacy and question is not None:
         # Never add an interaction where the previous policy would have stayed silent.
         if previous is None:
-            previous = decisions(items, budget, legacy=True)
+            previous = decisions(items, budget, legacy=service_only, service_only=not service_only)
         if previous[3] is None:
             question = None
     return base, branches, values, question

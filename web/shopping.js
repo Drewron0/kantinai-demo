@@ -59,7 +59,7 @@ async function shopping(choice) {
         <div class="answers">${plan.answers.map((label,i) =>
           `<button data-index="${i}">${label}</button>`).join("")}</div>
         <button class="skip">Lewati</button>
-        <details><summary>Mengapa ditanya?</summary>Jawaban bisa mengubah jumlah belanja. Skor manfaat ${formatNum(plan.value, 0)} melewati ambang ${formatNum(plan.threshold, 0)}. Skor mencakup risiko kehabisan stok.</details>`;
+        <details><summary>Mengapa ditanya?</summary>Jawaban bisa mengubah jumlah belanja. Skor manfaat ${formatNum(plan.value, 0)} melewati ambang ${formatNum(plan.threshold, 0)}. Skor mencakup risiko stok kurang dan makanan tersisa.</details>`;
       card.querySelectorAll("button").forEach(b => b.onclick = () =>
         shopping({key:item.key, answer:b.dataset.index === undefined ? null : Number(b.dataset.index)}));
     } else {
@@ -94,22 +94,32 @@ function showExperiment() {
   const cases = state.appData.experiment.results;
   const select = el("scenario");
   select.replaceChildren(...Object.keys(cases).map(name => new Option(name, name)));
+  const modes = el("comparisonMode").querySelectorAll("button");
+  modes.forEach((button, index) => button.onclick = () => {
+    modes.forEach((b, j) => b.setAttribute("aria-pressed", String(index === j)));
+    select.onchange();
+  });
   select.onchange = () => {
-    const rows = cases[select.value];
+    const {questions, fixed, comparisons, cycles} = state.appData.experiment;
+    const [old, , periodic, previous] = comparisons[select.value];
+    const adaptive = cases[select.value][2];
+    const rows = modes[0].getAttribute("aria-pressed") === "true"
+      ? [{...old, name:"Awal"}, {...previous, name:"Sebelumnya"}, {...adaptive, name:"Kini"}]
+      : cases[select.value];
     const metrics = [
       ["Rugi (Rp)", r => formatNum(r.loss, 0)],
       ["Sisa (pcs)", r => formatNum(r.waste, 2)],
       ["Terpenuhi", r => formatNum(r.fill, 2) + "%"],
       ["Stok kurang", r => formatNum(r.short, 2) + "%"],
-      ["Tanya/sesi", r => formatNum(r.asked, 2)],
+      ["Kurang · segar", r => formatNum(r.fresh_short, 2) + "%"],
+      ["Kurang · tahan lama", r => formatNum(r.durable_short, 2) + "%"],
+      ["Tanya / " + cycles + " sesi", r => Math.round(r.asked * cycles)],
     ];
     el("comparison").innerHTML = `<table><thead><tr><th>Metrik</th>
       ${rows.map(r => `<th>${r.name}</th>`).join("")}</tr></thead><tbody>
       ${metrics.map(([label, value]) => `<tr><th>${label}</th>
         ${rows.map(r => `<td>${value(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    const {questions, fixed, comparisons} = state.appData.experiment;
-    const [old, , periodic] = comparisons[select.value];
-    el("policyDetail").textContent = `Adaptif lama · ${formatRp(old.loss)}/siklus, stok kurang ${formatNum(old.short, 2)}%, terpenuhi ${formatNum(old.fill, 2)}%. Roti berkala dengan jumlah pertanyaan yang sama · ${formatRp(periodic.loss)}/siklus, stok kurang ${formatNum(periodic.short, 2)}%.`;
+    el("policyDetail").textContent = `Roti berkala dengan jumlah pertanyaan setara · ${formatRp(periodic.loss)}/siklus, sisa ${formatNum(periodic.waste, 2)} unit dan stok kurang ${formatNum(periodic.short, 2)}%.`;
     const best = [...fixed[select.value]].sort((a,b) => a.loss - b.loss)[0];
     const picks = Object.entries(questions[select.value]).filter(([, n]) => n)
       .map(([label, n]) => label + " " + n + "×").join(" · ");

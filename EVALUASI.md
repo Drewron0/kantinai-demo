@@ -1,49 +1,47 @@
-# KantinLens · Ketersediaan stok dan biaya bertanya
+# KantinLens · Mengurangi stok kurang dan makanan terbuang
 
-**Pada jumlah pertanyaan yang sama, adaptif menghemat Rp708 per siklus dibanding menanyakan roti secara berkala.** Selalu menanyakan roti tetap paling murah pada skenario utama. Adaptif menghindari 10 pertanyaan per 48 sesi dengan biaya tambahan Rp1.617 per siklus dibanding selalu bertanya. Semua pertanyaan adaptif pada skenario utama menyasar roti. Manfaat yang terukur berasal dari waktu bertanya dan perencanaan.
+**Dibanding versi sebelumnya, adaptif baru menurunkan stok kurang dari 50,72% ke 48,59% dan sisa makanan dari 3,96 ke 2,79 unit per siklus.** Pertanyaan turun dari 38 ke 27 per 48 sesi. Jumlah sisa masih lebih tinggi daripada versi awal (2,00). Angka simulasi menganggap seluruh sisa produk segar pada akhir siklus terbuang. Ini belum pengukuran sampah dalam kg di kantin.
 
-## Hasil simulasi utama
+**Batas penting** — Pada produk segar, stok kurang naik dari 76,74% ke 80,58%. Perbaikan gabungan berasal dari produk tahan lama (18,20% ke 8,60%). Pemenuhan permintaan turun 0,37 poin persentase, sedangkan kerugian naik Rp9.460 per siklus. Jika kantin memprioritaskan ketersediaan menu segar atau laba, hasil ini belum cukup untuk merekomendasikan penerapan penuh.
 
-| Strategi | Rugi / siklus | Stok kurang | Permintaan terpenuhi | Sisa segar / siklus | Tanya / 48 |
+## Skenario utama
+
+| Strategi | Sisa segar / siklus | Stok kurang | Terpenuhi | Rugi / siklus | Tanya / 48 |
 |---|---:|---:|---:|---:|---:|
-| Adaptif lama | Rp159.517 | 55,64% | 82,72% | 2,00 | 41 |
-| Selalu roti lama | Rp158.704 | 55,79% | 82,70% | 1,98 | 48 |
-| Nota saja | Rp169.304 | 49,66% | 85,34% | 4,33 | 0 |
-| Bergiliran | Rp166.214 | 49,73% | 85,50% | 4,29 | 48 |
-| Roti berkala | Rp158.440 | 50,87% | 85,10% | 3,99 | 38 |
-| **Adaptif baru** | **Rp157.732** | **50,72%** | **85,28%** | **3,96** | **38** |
-| Selalu roti | Rp156.115 | 51,13% | 85,01% | 3,94 | 48 |
+| Adaptif awal | 2,00 | 55,64% | 82,72% | Rp159.517 | 41 |
+| Adaptif sebelumnya | 3,96 | 50,72% | 85,28% | Rp157.732 | 38 |
+| **Adaptif kini** | **2,79** | **48,59%** | **84,91%** | **Rp167.192** | **27** |
+| Nota saja | 2,90 | 48,27% | 84,73% | Rp175.436 | 0 |
+| Rutin bergiliran | 2,96 | 48,24% | 84,94% | Rp172.712 | 48 |
+| Selalu roti | 2,73 | 49,25% | 84,74% | Rp163.286 | 48 |
+| Roti berkala | 2,79 | 48,81% | 84,72% | Rp168.458 | 27 |
 
-Semua baris kecuali dua pertama memakai perencana baru. Roti berkala membagi kuota pertanyaan adaptif secara merata dan menggeser jadwal tiap pengulangan. Interval 95% penghematan adaptif terhadap roti berkala adalah Rp107–1.309. Dibanding selalu roti, adaptif lebih mahal Rp1.301–1.933. Manfaat finansial menghindari satu pertanyaan perlu bernilai sekitar Rp7.762 untuk menutup selisih rata-rata. Waktu pengguna belum diukur.
+Semua strategi sederhana memakai perencana terbaru. Roti berkala membagi jumlah pertanyaan adaptif secara merata dengan fase bergeser tiap pengulangan. Pada beban yang sama, adaptif menghemat Rp1.266 per siklus (interval 95% Rp553–1.979) dan mengurangi stok kurang 0,22 poin. Sisa sama setelah pembulatan. Semua 27 pertanyaan adaptif menyasar roti. Keuntungan yang terlihat berasal dari pemilihan waktu. Selalu menanyakan roti masih lebih murah dan menghasilkan sedikit lebih sedikit sisa.
 
-## Mengapa stok sering kurang?
+## Apa yang diubah?
 
-- **Metrik.** Satu produk kekurangan satu unit dihitung sama dengan kekurangan 20 unit. Stok kurang mengukur proporsi pasangan produk–siklus yang kekurangan. Tingkat pemenuhan menghitung unit yang terlayani dibagi seluruh unit yang diminta. Waktu persis kehabisan tidak disimulasikan.
-- **Biaya.** Satu unit makanan segar tersisa dibebani 100% harga beli, sedangkan kehilangan penjualan hanya 30%. Tanpa batas lain, titik pemesanan ekonomis untuk barang segar berada di sekitar persentil ke-23 (0,30 / 1,30). Pada adaptif lama, kekurangan terjadi pada 83,60% produk segar dan 20,70% produk tahan lama. Versi baru menurunkannya menjadi 76,74% dan 18,20%. Sisa makanan naik hampir dua kali lipat. Belum ada dasar untuk mengklaim pengurangan limbah dari revisi ini.
-- **Modal dan kemasan.** Pada 32 dari 48 konteks, anggaran di bawah biaya membeli seluruh permintaan rata-rata sebelum memperhitungkan sisa awal. Dengan anggaran dua kali kebutuhan rata-rata, kekurangan adaptif baru masih 42,36%. Kemasan utuh dan ketidakpastian permintaan tetap membatasi pilihan.
+1. Versi sebelumnya menilai risiko kekurangan berdasarkan kejadian dan sisa berdasarkan harga. Akibatnya, menambah beberapa makanan murah bisa terlihat menarik walaupun sebagian diperkirakan terbuang. Sekarang setiap unit segar yang berpotensi terbuang mendapat bobot tersendiri.
+2. Skor yang diminimalkan adalah perkiraan rugi rupiah + 40.000 × ekspektasi jumlah produk kurang + 5.000 × ekspektasi unit segar terbuang. Dua bobot terakhir adalah preferensi perencanaan. Kerugian yang dilaporkan tetap memakai biaya sisa segar 100%, simpan produk tahan lama 3–8%, dan kehilangan margin 30% harga beli. Anggaran dan kelipatan kemasan tetap sama.
+3. Agen menghitung penurunan skor dengan pembaruan Bayesian untuk empat kemungkinan jawaban. Pertanyaan opsional hanya muncul jika nilai tertinggi melebihi 9.000 poin dan versi sebelumnya juga akan bertanya. Saat pengguna melewati, sistem memakai rencana awal. Tidak perlu laporan stok baru.
+4. Versi awal dan sebelumnya dihitung ulang pada kondisi yang identik. Versi sebelumnya menggunakan bobot 10.000 per kejadian tanpa penalti tambahan per unit. Tab **Evaluasi** menyediakan perbandingan versi dan strategi sederhana.
 
-## Apa yang berubah?
+## Uji ketahanan
 
-1. Perkiraan Bayesian memakai 19 tingkat permintaan sebelumnya. Sebanyak 60% bobot mengikuti pola terakhir dengan variasi hingga 12%, sisanya mewakili perubahan pola. Jawaban diasumsikan benar 85%.
-2. Pencarian kombinasi pak utuh dalam anggaran meminimalkan perkiraan kerugian ditambah 10.000 poin per kejadian kekurangan dalam ekspektasi. Bobot ini adalah preferensi simulasi. Evaluator keuangan tetap hanya menghitung sisa segar, biaya simpan 3–8% dan margin hilang 30%. Perhitungan ulang memakai kembali kombinasi efisien produk lain.
-3. AI memilih penurunan skor terbesar setelah kemungkinan jawaban. Ambang 9.000 poin diuji secara eksploratif. Sistem juga wajib diam jika kebijakan lama tidak akan bertanya. Maksimal satu ketukan opsional. Jawaban atau keputusan melewati dipakai kembali saat anggaran berubah pada hari dan kumpulan nota yang sama.
+| Kondisi | Sisa sebelumnya → kini | Stok kurang sebelumnya → kini | Tanya sebelumnya → kini |
+|---|---:|---:|---:|
+| Utama | 3,96 → 2,79 | 50,72% → 48,59% | 38 → 27 |
+| Validasi baru | 4,09 → 2,67 | 50,42% → 48,99% | 33 → 28 |
+| Kalender uji | 4,03 → 2,91 | 49,70% → 47,96% | 33 → 26 |
+| Banyak gangguan | 4,23 → 2,92 | 50,27% → 48,46% | 38 → 27 |
+| Permintaan independen | 3,95 → 2,75 | 49,02% → 47,86% | 38 → 27 |
+| Anggaran longgar | 5,39 → 4,17 | 42,36% → 41,92% | 44 → 44 |
+| Semua satu hari | 3,75 → 2,67 | 46,33% → 44,59% | 0 → 0 |
 
-## Ketahanan hasil
+Pada validasi baru, adaptif juga sedikit mengungguli roti berkala dengan 28 pertanyaan (2,67 vs 2,73 unit, 48,99% vs 49,11%, Rp167.525 vs Rp169.119). Namun, kekurangan produk segar naik dari 76,81% ke 81,20% terhadap versi sebelumnya. Dua skenario tambahan tanpa ambang hanya untuk diagnosis karena memaksa satu pertanyaan setiap sesi.
 
-| Kondisi | Adaptif | Roti berkala | Selalu roti | Tanya adaptif / 48 |
-|---|---:|---:|---:|---:|
-| Kalender uji | Rp158.276 | Rp159.415 | Rp155.628 | 33 |
-| Banyak gangguan | Rp165.244 | Rp165.658 | Rp164.673 | 38 |
-| Permintaan independen | Rp156.601 | Rp156.304 | Rp156.142 | 38 |
-| Anggaran longgar | Rp149.868 | Rp150.682 | Rp149.271 | 44 |
-| Semua satu hari | Rp119.579 | Rp119.579 | Rp114.684 | 0 |
+## Cara membaca dan mereplikasi
 
-Pola permintaan yang tidak berlanjut menghilangkan keunggulan biaya terhadap jadwal berkala. Tanpa ambang, adaptif sama dengan selalu roti pada skenario utama maupun satu hari. Skenario tanpa ambang hanya untuk diagnosis.
-
-## Replikasi dan batasan
-
-Jalankan `python -m src.evaluate_adaptive` lalu `python -m pytest -q`. [JSON lengkap](data/adaptive_results.json) mencakup sembilan pembanding produk tetap, strategi lama, dan interval selisih berpasangan. Aplikasi membaca hasil saat server dimulai.
-
-Setiap skenario memakai 48 konteks (empat per bulan) × 100 pengulangan berpasangan. Seed konteks 25122026 dan pengulangan 1000–1099. Kalender uji mengacak anggaran, pasokan dan permintaan dengan seed 81736 dan 3000–3099 pada profil bulanan sama. Peluang pola bertahan 70%, salah jawab 15%, lewati 10%. Gangguan tinggi memakai 35% untuk masing-masing kesalahan dan lewati. Skenario independen tidak mempertahankan pola sebelumnya.
-
-Nasi ayam, nasi kuning, risol dan buah dipesan per lima unit untuk satu hari tanpa membawa sisa. Roti, wafer, susu, air dan teh memakai dua atau tiga hari. Sisa akhir roti dan empat menu harian dianggap terbuang. Simulasi memakai laju kulakan sintetis sebagai pusat permintaan dan estimasi awal bersama. Siklus independen. Interval mencerminkan variasi antarulangan dengan konteks tetap. Parameter dipilih selama eksplorasi simulasi. Validasi lapangan perlu mengukur margin, permintaan yang gagal dilayani dan sisa nyata sebelum menaikkan bobot ketersediaan lagi.
+- Stok kurang menghitung pasangan produk–siklus yang kekurangan minimal satu unit. Pemenuhan menghitung proporsi unit permintaan yang terlayani. Sisa menghitung jumlah unit lima produk cepat rusak. Nasi ayam, nasi kuning, risol dan buah dipesan per lima unit untuk sehari. Roti dan empat produk tahan lama memakai dua atau tiga hari kecuali pada uji sehari.
+- Sembilan skenario masing-masing memakai 48 konteks × 100 pengulangan berpasangan. Benih acak utama 25122026 dan 1000–1099. Kalender uji memakai 81736 dan 3000–3099. Validasi baru memakai 613704 dan 5000–5099 setelah eksplorasi bobot pada konteks utama. Profil bulanan sintetis tetap sama. Peluang pola permintaan berlanjut 70%, salah jawab 15%, lewati 10%. Saat gangguan tinggi, salah jawab dan lewati masing-masing 35%.
+- Interval 95% penurunan utama sebesar 1,11–1,24 unit sisa dan 1,89–2,36 poin persentase kekurangan, berdasarkan selisih berpasangan antarulangan dengan konteks tetap. Interval ini tidak mencakup bias asumsi, variasi antarkantin, atau efek pemilihan bobot. Waktu interaksi belum diukur.
+- Jalankan `python -m src.evaluate_adaptive` lalu `python -m pytest -q`. Mulai ulang server setelah memperbarui [hasil lengkap](data/adaptive_results.json).
