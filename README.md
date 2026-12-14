@@ -2,6 +2,12 @@
 
 Prototipe sistem kecerdasan buatan untuk pengelolaan stok dan pengadaan **kantin sekolah berbasis pemindaian nota kulakan** (*restock-based proxy*), selaras dengan **UN SDGs 12.3** (pengurangan *food waste* & *deadstock*), **8.3** (efisiensi usaha mikro kantin), dan **3** (indeks kantin sehat).
 
+## Belanja adaptif
+
+Buka **Belanja**, pilih anggaran dan hari buka, lalu tekan panah. Coba *Habis lebih awal* dan *Sisa banyak* lewat **Ubah jawaban**. **Pindai → Contoh → Pindai Nota → Lihat daftar belanja** memperbarui produk yang cocok. Foto di luar contoh membutuhkan Gemini Vision atau transkripsi teks. Sesi nota berada di memori server demo, jawaban di tab browser. Tab Bulanan adalah simulasi terpisah.
+
+[Metode, hasil simulasi, dan batasan](EVALUASI.md) · Jalankan `python -m src.evaluate_adaptive` untuk memperbarui hasil, lalu mulai ulang server.
+
 ## Cara Menjalankan (Tanpa Node/NPM, Langsung Jalan)
 
 1. Pastikan Python 3.10+ terpasang (`numpy`, `Pillow`, `requests`, `pytest` di `requirements.txt`).

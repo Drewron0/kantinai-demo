@@ -1,0 +1,104 @@
+{
+  "years": 100,
+  "cycles": 48,
+  "results": {
+    "Utama": [
+      {
+        "name": "Nota saja",
+        "loss": 82564,
+        "bread": 0.6,
+        "short": 39.02,
+        "asked": 0.0,
+        "saving95": [
+          7513,
+          9190
+        ]
+      },
+      {
+        "name": "Rutin",
+        "loss": 79553,
+        "bread": 0.56,
+        "short": 38.99,
+        "asked": 1.0,
+        "saving95": [
+          4561,
+          6121
+        ]
+      },
+      {
+        "name": "Adaptif",
+        "loss": 74212,
+        "bread": 0.39,
+        "short": 42.07,
+        "asked": 0.8333
+      }
+    ],
+    "Banyak gangguan": [
+      {
+        "name": "Nota saja",
+        "loss": 82564,
+        "bread": 0.6,
+        "short": 39.02,
+        "asked": 0.0,
+        "saving95": [
+          1042,
+          2827
+        ]
+      },
+      {
+        "name": "Rutin",
+        "loss": 81564,
+        "bread": 0.6,
+        "short": 39.14,
+        "asked": 1.0,
+        "saving95": [
+          124,
+          1745
+        ]
+      },
+      {
+        "name": "Adaptif",
+        "loss": 80629,
+        "bread": 0.61,
+        "short": 40.93,
+        "asked": 0.8333
+      }
+    ],
+    "Permintaan independen": [
+      {
+        "name": "Nota saja",
+        "loss": 71580,
+        "bread": 0.25,
+        "short": 37.29,
+        "asked": 0.0,
+        "saving95": [
+          562,
+          2234
+        ]
+      },
+      {
+        "name": "Rutin",
+        "loss": 71405,
+        "bread": 0.28,
+        "short": 37.79,
+        "asked": 1.0,
+        "saving95": [
+          429,
+          2017
+        ]
+      },
+      {
+        "name": "Adaptif",
+        "loss": 70182,
+        "bread": 0.36,
+        "short": 39.39,
+        "asked": 0.8333
+      }
+    ]
+  },
+  "bread_only_loss": {
+    "Utama": 73134,
+    "Banyak gangguan": 80265,
+    "Permintaan independen": 69754
+  }
+}

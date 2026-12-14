@@ -1,0 +1,55 @@
+import json
+from itertools import product
+import pytest
+
+from src.adaptive import (Item, decisions, from_ledger, options, prior, recommend,
+                          solve, updates)
+from src.evaluate_adaptive import ROOT, evaluate
+
+SKUS = json.loads((ROOT / "data/school_calendar_12m.json").read_text())["skus"]
+
+
+def test_posterior_and_exact_budget():
+    items = [Item("RTI_GND", 12, 12, 18500), Item("SSU_UHT", 25, 24, 5600)]
+    dist = prior(items[0])
+    post = list(updates(dist))
+    assert sum(p for p, _ in post) == pytest.approx(1)
+    for j, (_, _, weight) in enumerate(dist):
+        assert sum(p * d[j][2] for p, d in post) == pytest.approx(weight)
+    budget = 220000
+    choices = [list(options(i, prior(i), budget)) for i in items]
+    expected = min(a[1] + b[1] for a, b in product(*choices) if a[0] + b[0] <= budget)
+    assert solve(choices, budget)[1] == pytest.approx(expected)
+    assert decisions(items, 0)[3] is None
+
+
+def test_one_question_changes_plan():
+    plan = recommend(SKUS, [], {})
+    key = plan["question"]
+    assert key
+    plans = [recommend(SKUS, [], dict(key=key, answer=i)) for i in range(4)]
+    assert plans[0]["rows"] != plans[-1]["rows"]
+    for result in plans:
+        assert result["total"] <= 750000
+        assert all(r["qty"] % r["pack"] == 0 for r in result["rows"])
+    assert recommend(SKUS, [], dict(answer=None)) == plan
+    with pytest.raises(ValueError):
+        recommend(SKUS, [], dict(answer=4, key=key))
+
+
+def test_scan_dates_and_latest_price():
+    def receipt(day, qty, cost):
+        return dict(receipt=dict(date=day), items=[dict(matched_sku_id="RTI_GND",
+                    unit_std="pcs", qty_std=qty, line_total_rp=cost*qty, unit_cost_rp=cost)])
+    records = [receipt("2026-10-12", 6, 17000), receipt("2026-10-09", 12, 18000)]
+    bread = from_ledger(SKUS, records, 3)[0]
+    assert bread.supply == 6 and bread.price == 17000 and bread.scans == 2
+    assert bread.demand == pytest.approx((from_ledger(SKUS, [], 3)[0].demand + 36) / 2)
+
+
+def test_report_matches_simulation():
+    report = evaluate()
+    assert report == json.loads((ROOT / "data/adaptive_results.json").read_text())
+    for none, routine, adaptive in report["results"].values():
+        assert none["asked"] == 0 and routine["asked"] == 1
+        assert 0 <= adaptive["asked"] <= 1

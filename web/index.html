@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KantinLens AI - Nota & Stok Kantin</title>
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/shopping.css" />
 </head>
 <body>
   <!-- Floating Minimal Pill Header (Taste Skill style) -->
@@ -20,10 +21,11 @@
       </a>
 
       <nav class="nav-pills" role="tablist" aria-label="Menu utama">
-        <button class="nav-pill is-active" data-tab="scan" role="tab" aria-selected="true">Pindai</button>
+        <button class="nav-pill is-active" data-tab="shopping" role="tab" aria-selected="true">Belanja</button>
+        <button class="nav-pill" data-tab="scan" role="tab" aria-selected="false">Pindai</button>
         <button class="nav-pill" data-tab="analytics" role="tab" aria-selected="false">Analitik</button>
-        <button class="nav-pill" data-tab="planner" role="tab" aria-selected="false">Rencana</button>
-        <button class="nav-pill" data-tab="benchmarks" role="tab" aria-selected="false">Model</button>
+        <button class="nav-pill" data-tab="planner" role="tab" aria-selected="false">Bulanan</button>
+        <button class="nav-pill" data-tab="benchmarks" role="tab" aria-selected="false">Evaluasi</button>
       </nav>
 
       <div class="nav-meta">
@@ -41,12 +43,29 @@
     <!-- =========================================================
          TAB 1: PINDAI NOTA (Hero Stage + Struk Kiri + Hasil Kanan = 3 Fokus)
          ========================================================= -->
-    <section id="tab-scan" class="tab-panel is-active">
+    <section id="tab-shopping" class="tab-panel is-active">
+      <header class="shop-head">
+        <div><h1>Daftar belanja</h1><span id="source"></span></div>
+        <button class="btn-solid" id="goScan">Pindai nota</button>
+      </header>
+      <div class="shop-grid">
+        <aside>
+          <form id="constraints">
+            <label>Anggaran (Rp)<input id="cash" required type="number" min="0" max="5000000" value="750000"></label>
+            <label>Hari buka<select id="horizon"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+            <button aria-label="Hitung ulang" title="Hitung ulang"></button>
+          </form>
+          <section id="prompt" aria-live="polite"></section>
+        </aside>
+        <section class="paper" id="basket" aria-live="polite"></section>
+      </div>
+    </section>
+    <section id="tab-scan" class="tab-panel" hidden>
       <!-- Fokus 1: Visual Hero Strip -->
       <div class="visual-hero hero-canteen-bg">
         <div class="hero-copy">
-          <h1>Pindai Nota Kantin</h1>
-          <p class="hero-fact">Tanpa kasir POS - otomatis baca stok, harga, dan gizi</p>
+          <h1>Pindai nota</h1>
+
         </div>
         <div class="segmented-pills" role="group" aria-label="Metode input">
           <button class="seg-btn is-active" data-input-mode="sample" type="button">Contoh</button>
@@ -121,11 +140,11 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
               </svg>
               Pindai Nota
             </button>
-            <button id="btnTestDuplicate" class="btn-ghost" type="button">
+            <button id="btnTestDuplicate" title="Uji nota ganda" aria-label="Uji nota ganda" class="btn-ghost" type="button">
               <svg viewBox="0 0 20 20" fill="none" width="16" height="16" aria-hidden="true">
                 <path d="M10 2.5l6 2.5v4.5c0 3.7-2.6 6.8-6 8-3.4-1.2-6-4.3-6-8V5l6-2.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
               </svg>
-              Uji Nota Ganda
+
             </button>
           </div>
 
@@ -137,8 +156,7 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
           <div id="scanEmptyState" class="visual-empty">
             <img src="/assets/receipt-stage.jpg" alt="Ilustrasi meja nota kulakan" class="empty-art" />
             <div class="empty-caption">
-              <h3>Siap Membaca Struk</h3>
-              <p>Tekan Pindai Nota untuk melihat konversi kg/L/pcs, label gizi AI, dan deteksi anomali.</p>
+              <h3>Hasil pindai akan muncul di sini</h3>
             </div>
           </div>
 
@@ -168,24 +186,14 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
                   <strong id="scanTotalVal">Rp0</strong>
                 </div>
               </div>
-              <div class="metric-tile">
-                <div class="tile-icon tile-signal" id="anomalyIconWrap">
-                  <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true">
-                    <path d="M12 4l8 14H4L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                    <path d="M12 10v4M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                  </svg>
-                </div>
-                <div>
-                  <span class="tile-label">Temuan AI</span>
-                  <strong id="scanAlertCountVal">0 alert</strong>
-                </div>
-              </div>
+
             </div>
 
             <!-- Strip Peringatan 1-Baris -->
-            <div id="scanAlertsGrid" class="compact-alerts" hidden></div>
+            <button id="review" class="btn-solid">Lihat daftar belanja →</button>
+            <details id="signals"><summary><span id="scanAlertCountVal"></span></summary><div id="scanAlertsGrid" class="compact-alerts" hidden></div></details>
 
-            <!-- Tabel 4 Kolom Ringkas -->
+            <details><summary>Rincian produk</summary>
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
@@ -199,6 +207,7 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
                 <tbody id="scanItemsTbody"></tbody>
               </table>
             </div>
+            </details>
           </div>
         </div>
       </div>
@@ -312,6 +321,16 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
          TAB 4: UJI MODEL (3 Kartu Skor + Tabel & Matriks)
          ========================================================= -->
     <section id="tab-benchmarks" class="tab-panel" hidden>
+      <section class="surface" id="experiment">
+        <div class="chart-top"><h2>Simulasi belanja</h2><select aria-label="Skenario simulasi" id="scenario"></select></div>
+        <div id="comparison"></div>
+        <details><summary>Metode dan batasan</summary>
+          <p id="breadOnly"></p>
+          <p>100 pengulangan × 48 siklus dengan kalender dan anggaran yang sama. Kerugian mencakup roti sisa, biaya simpan produk lain dan margin yang hilang. Kekurangan dihitung per produk per siklus.</p>
+          <p>Skenario utama memakai peluang salah 15% dan lewati 10%. Gangguan tinggi memakai 35% untuk keduanya. Permintaan independen menghapus hubungan permintaan antarsiklus. Hasil simulasi belum diuji di kantin.</p>
+        </details>
+      </section>
+      <details class="advanced"><summary>Evaluasi model bulanan dan klasifikasi</summary>
       <!-- Fokus 1: 3 Kartu Skor Utama -->
       <div class="tri-metrics" id="benchHeadlineGrid"></div>
 
@@ -379,7 +398,7 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
       <!-- Fokus 3: Ringkas Peta Modul (Opsional Terbuka) -->
       <div class="surface compact-footer-card">
         <div class="chart-top" style="margin-bottom: 0;">
-          <span class="sub-line">Arsitektur 5 modul Python siap presentasi tim (OCR, NLP, NB/SVM, HMM+Bayes, FOL+Beam Search)</span>
+          <span class="sub-line">Modul Python</span>
           <button type="button" id="toggleCodeMapBtn" class="btn-ghost compact-btn">Lihat Peta Modul</button>
         </div>
         <div id="codeMapDrawer" class="code-grid" hidden>
@@ -389,9 +408,11 @@ BARANG ?KABUR? 1 PAK @25000</textarea>
           <div class="code-chip"><strong>src/hmm_forecaster.py + kb_planner.py</strong><span>HMM Forward-Viterbi, Bayesian Risk, FOL, Beam Search B=16</span></div>
         </div>
       </div>
+      </details>
     </section>
   </main>
 
   <script src="/app.js"></script>
+  <script src="/shopping.js"></script>
 </body>
 </html>

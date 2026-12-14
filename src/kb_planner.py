@@ -91,8 +91,8 @@ class FirstOrderLogicKB:
             if days_to_holiday <= 10 and sku["shelf_life"] == "Rendah":
                 holiday_blocked_ids.append(sku["sku_id"])
 
-            # Aturan R4: AnomaliHarga(x, z > 1.8) v SelisihVendor > 4% -> PrioritasVendorAlternatif(x)
-            if sku["price_z_score"] > 1.8 or sku["unit_cost_rp"] > sku["alt_vendor_cost_rp"] * 1.04:
+            # Aturan R4: HargaAlternatifLebihMurah(x) -> PrioritasVendorAlternatif(x)
+            if sku["unit_cost_rp"] > sku["alt_vendor_cost_rp"]:
                 vendor_switch_ids.append(sku["sku_id"])
 
             if sku["latest_state"] == "Slow-Moving":
@@ -170,10 +170,10 @@ class FirstOrderLogicKB:
             ),
             FolRuleTrace(
                 rule_id="R4_VENDOR_ANOMALI",
-                predicate="AnomaliHarga(x, Z > 1.8) -> PrioritasVendorAlternatif(x)",
+                predicate="HargaAlternatifLebihMurah(x) -> PrioritasVendorAlternatif(x)",
                 triggered=bool(vendor_switch_ids),
                 status=f"{len(vendor_switch_ids)} SKU Dialihkan" if vendor_switch_ids else "Harga Stabil",
-                explanation="Mengalihkan SKU mahal/lonjakan Z-score ke supplier pembanding yang lebih murah.",
+                explanation="Mengalihkan SKU ke supplier pembanding yang lebih murah.",
                 affected_items=[s["name"] for s in sku_analyses if s["sku_id"] in vendor_switch_ids],
             ),
             FolRuleTrace(
@@ -303,14 +303,12 @@ def run_beam_search_strategy(
     beam: List[Tuple[float, List[Tuple[Dict[str, Any], float, float, float]]]] = [(0.0, [])]
 
     holiday_blocked = fol_context["holiday_blocked_ids"]
-    vendor_switches = fol_context["vendor_switch_ids"]
 
     for idx, sku in enumerate(candidates):
         next_beam: List[Tuple[float, List[Tuple[Dict[str, Any], float, float, float]]]] = []
         # Gunakan harga vendor alternatif bila Aturan R4 terpicu atau di semua jalur demi efisiensi pengadaan.
-        use_alt_vendor = sku["sku_id"] in vendor_switches or strategy_id in {"hemat_modal", "minim_limbah_sehat", "anti_kosong"}
+        use_alt_vendor = sku["alt_vendor_cost_rp"] < sku["unit_cost_rp"]
         eff_price = float(sku["alt_vendor_cost_rp"]) if use_alt_vendor else float(sku["unit_cost_rp"])
-        vendor_chosen = sku["alt_vendor_name"] if use_alt_vendor else "Supplier Utama"
 
         # Penghematan memori: pilih subset multiplier yang sah menurut aturan FOL!
         allowed_mults = list(DISCRETE_MULTIPLIERS)
@@ -349,7 +347,7 @@ def run_beam_search_strategy(
 
     plan_items: List[Dict[str, Any]] = []
     for sku, mult, eff_price, qty in best_seq:
-        use_alt = sku["sku_id"] in vendor_switches or strategy_id in {"hemat_modal", "minim_limbah_sehat", "anti_kosong"}
+        use_alt = sku["alt_vendor_cost_rp"] < sku["unit_cost_rp"]
         plan_items.append(
             {
                 "sku_id": sku["sku_id"],
@@ -386,7 +384,7 @@ def compute_repeat_last_order_baseline(
     days_to_holiday: int,
 ) -> Dict[str, Any]:
     """Hitung baseline pengadaan konvensional: mengulang order bulan puncak sebelumnya tanpa AI."""
-    # Ambil kuantitas bulan Mei (bulan aktif sebelumnya) tanpa memperhitungkan hari libur/alternatif vendor.
+    # Ambil kuantitas bulan Mei (bulan aktif sebelumnya) tanpa memperhitungkan hari libur.
     analysis_map = {s["sku_id"]: s for s in sku_analyses}
     total_cost = 0.0
     healthy_cost = 0.0
@@ -396,7 +394,7 @@ def compute_repeat_last_order_baseline(
     for sku_raw in skus_raw:
         s_an = analysis_map[sku_raw["sku_id"]]
         last_active_qty = float(sku_raw["history"][-2]["qty"])  # bulan Mei penuh
-        price = float(s_an["unit_cost_rp"])
+        price = min(float(s_an["unit_cost_rp"]), float(s_an["alt_vendor_cost_rp"]))
         spend = last_active_qty * price
         total_cost += spend
         if s_an["nutrition"] == "Pangan Pokok Bergizi":

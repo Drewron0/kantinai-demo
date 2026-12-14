@@ -148,8 +148,8 @@ def test_full_benchmarks_integrity() -> None:
     assert cv["TF-IDF + Naive Bayes"]["avg_macro_f1"] >= 70.0
 
     ts = bench["forecast_baselines"]["models"]
-    assert ts["HMM + Calendar Forecaster"]["rmse"] < ts["SQL SUM Mean Baseline"]["rmse"]
-    assert ts["HMM + Calendar Forecaster"]["mape_pct"] < ts["SQL SUM Mean Baseline"]["mape_pct"]
+    assert ts["Calendar Forecaster"]["rmse"] < ts["SQL SUM Mean Baseline"]["rmse"]
+    assert ts["Calendar Forecaster"]["mape_pct"] < ts["SQL SUM Mean Baseline"]["mape_pct"]
 
 
 def test_app_state_end_to_end_session() -> None:

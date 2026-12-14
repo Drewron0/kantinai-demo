@@ -178,17 +178,18 @@ async function handleScanSubmit(forceDuplicateDemo) {
 
     if (!result.accepted) {
       banner.className = "status-toast is-blocked";
-      banner.innerHTML = `<strong>Ditolak (${result.duplicate_guard.reason}):</strong> Nota ganda terdeteksi oleh dHash/checksum.`;
+      banner.textContent = "Nota sudah dipindai.";
       banner.hidden = false;
       return;
     }
 
     const scanRes = result.scan_result;
     banner.className = "status-toast is-success";
-    banner.innerHTML = `<strong>${scanRes.receipt.receipt_id} diterima</strong> | dHash: <code>${scanRes.receipt.dhash_hex}</code>`;
+    banner.textContent = "✓ Nota tersimpan";
     banner.hidden = false;
 
     renderScanResults(scanRes, result.fol_alerts);
+    clearAnswer();
     await refreshFullState();
   } catch (err) {
     banner.className = "status-toast is-blocked";
@@ -207,7 +208,7 @@ function renderScanResults(scanRes, folAlerts) {
 
   const pills = [];
   if (folAlerts && folAlerts.hygiene_alert) {
-    pills.push({ cls: "pill-danger", text: `Higiene Minyak: ${folAlerts.oil_ratio} L/kg (< 0.22)` });
+    pills.push({ cls: "pill-danger", text: `Rasio minyak: ${folAlerts.oil_ratio} L/kg (< 0.22)` });
   }
   scanRes.anomalies.shrinkflation_alerts.forEach((a) => {
     pills.push({ cls: "pill-danger", text: `Shrinkflation: ${a.item_name} (${a.expected_gram}g -> ${a.observed_gram}g)` });
@@ -225,6 +226,7 @@ function renderScanResults(scanRes, folAlerts) {
   document.getElementById("scanAlertCountVal").textContent = `${pills.length} temuan`;
 
   const alertsGrid = document.getElementById("scanAlertsGrid");
+  document.getElementById("signals").hidden = !pills.length;
   alertsGrid.innerHTML = "";
   if (pills.length > 0) {
     alertsGrid.hidden = false;
@@ -603,7 +605,7 @@ function renderBenchmarksTab() {
     </div>
     <div class="metric-tile">
       <div class="tile-icon tile-blue"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M4 18l5-6 4 3 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><span class="tile-label">HMM Forecaster MAPE</span><strong>${ts["HMM + Calendar Forecaster"].mape_pct}%</strong><span class="tile-sub">vs SQL SUM ${ts["SQL SUM Mean Baseline"].mape_pct}%</span></div>
+      <div><span class="tile-label">MAPE kalender</span><strong>${ts["Calendar Forecaster"].mape_pct}%</strong><span class="tile-sub">vs SQL SUM ${ts["SQL SUM Mean Baseline"].mape_pct}%</span></div>
     </div>
     <div class="metric-tile">
       <div class="tile-icon tile-amber"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -677,6 +679,7 @@ function renderBenchmarksTab() {
 
 async function handleResetSession() {
   await apiPost("/api/reset", {});
+  clearAnswer();
   document.getElementById("scanFeedbackBanner").hidden = true;
   document.getElementById("scanActiveView").hidden = true;
   document.getElementById("scanEmptyState").hidden = false;
@@ -693,6 +696,8 @@ async function refreshFullState() {
   renderAnalyticsTab();
   renderPlannerTab();
   renderBenchmarksTab();
+  showExperiment();
+  await shopping();
 }
 
 window.addEventListener("DOMContentLoaded", async () => {

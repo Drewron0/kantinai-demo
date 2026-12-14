@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from urllib.parse import unquote, urlparse
 
+from src.adaptive import recommend
 from src.benchmarks import run_all_benchmarks
 from src.hmm_forecaster import analyze_calendar_and_forecast
 from src.kb_planner import generate_three_procurement_paths
@@ -164,11 +165,7 @@ class AppState:
                 else:
                     fallback_text = str(body.get("override_text", "")).strip()
                     if not fallback_text:
-                        fallback_text = (
-                            "BRS PNDN WNG 5KG 2 KRNG @72500\n"
-                            "TLR AYM NGR 1 RAK 30PCS @55000\n"
-                            "AQUA 600ML 2 DUS 24PCS @45000"
-                        )
+                        raise ValueError("Foto tidak dikenal. Gunakan teks atau aktifkan Gemini Vision.")
                     payload = parse_raw_receipt_text(
                         raw_text=fallback_text,
                         merchant=str(body.get("merchant", "FOTO NOTA UNGGAHAN")),
@@ -218,6 +215,7 @@ class AppState:
 
 
 APP_STATE = AppState()
+ADAPTIVE_RESULTS = json.loads((DATA_DIR / "adaptive_results.json").read_text(encoding="utf8"))
 
 
 class KantinLensHandler(BaseHTTPRequestHandler):
@@ -284,6 +282,7 @@ class KantinLensHandler(BaseHTTPRequestHandler):
                     "analytics": dynamic["forecast"],
                     "planner": dynamic["planner"],
                     "benchmarks": APP_STATE.benchmarks,
+                    "experiment": ADAPTIVE_RESULTS,
                 }
             )
             return
@@ -316,6 +315,10 @@ class KantinLensHandler(BaseHTTPRequestHandler):
             return
 
         try:
+            if path == "/api/shopping":
+                self._send_json(recommend(APP_STATE.calendar_skus_base, APP_STATE.scanned_receipts, body))
+                return
+
             if path == "/api/scan":
                 res = APP_STATE.scan_receipt(body)
                 self._send_json(res)

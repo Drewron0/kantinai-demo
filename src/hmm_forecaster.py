@@ -129,6 +129,27 @@ class BayesianRiskNetwork:
         }
 
 
+def calendar_prediction(hist, next_month_active_days, next_month_phase):
+    x_days = np.array([float(h["active_days"]) for h in hist], dtype=np.float64)
+    y_qty = np.array([float(h["qty"]) for h in hist], dtype=np.float64)
+    daily_rates = y_qty / np.maximum(x_days, 1.0)
+    recent_rate = float(np.mean(daily_rates[-3:]))
+    overall_rate = float(np.mean(daily_rates))
+    blended_rate = 0.65 * recent_rate + 0.35 * overall_rate
+
+    phase_factor = {"Aktif Tinggi": 1.04, "Ujian": 0.98, "Aktif Sedang": 0.95, "Pra-Libur": 0.72}.get(
+        next_month_phase, 1.0
+    )
+    pred_qty = round(blended_rate * next_month_active_days * phase_factor, 1)
+
+    # Hitung standar error residual historis terhadap prediksi berbasis hari aktif.
+    fitted_hist = blended_rate * x_days
+    residuals = y_qty - fitted_hist
+    sigma = float(np.std(residuals, ddof=1)) if len(residuals) > 1 else 1.0
+    ci_half = round(1.96 * sigma, 1)
+    return recent_rate, pred_qty, ci_half
+
+
 def analyze_calendar_and_forecast(
     skus: List[Dict[str, Any]],
     next_month_active_days: int = 21,
@@ -178,24 +199,7 @@ def analyze_calendar_and_forecast(
         hmm_out = hmm.forward_and_viterbi(obs_ratios)
         latest_state = hmm_out["latest_state"]
 
-        # Regresi sederhana: y = qty, x = active_days, dibobotkan tren 4 bulan terakhir agar adaptif pada item yang melambat.
-        x_days = np.array([float(h["active_days"]) for h in hist], dtype=np.float64)
-        y_qty = np.array([float(h["qty"]) for h in hist], dtype=np.float64)
-        daily_rates = y_qty / np.maximum(x_days, 1.0)
-        recent_rate = float(np.mean(daily_rates[-3:]))
-        overall_rate = float(np.mean(daily_rates))
-        blended_rate = 0.65 * recent_rate + 0.35 * overall_rate
-
-        phase_factor = {"Aktif Tinggi": 1.04, "Ujian": 0.98, "Aktif Sedang": 0.95, "Pra-Libur": 0.72}.get(
-            next_month_phase, 1.0
-        )
-        pred_qty = round(blended_rate * next_month_active_days * phase_factor, 1)
-
-        # Hitung standar error residual historis terhadap prediksi berbasis hari aktif.
-        fitted_hist = blended_rate * x_days
-        residuals = y_qty - fitted_hist
-        sigma = float(np.std(residuals, ddof=1)) if len(residuals) > 1 else 1.0
-        ci_half = round(1.96 * sigma, 1)
+        recent_rate, pred_qty, ci_half = calendar_prediction(hist, next_month_active_days, next_month_phase)
         ci_low = max(0.0, round(pred_qty - ci_half, 1))
         ci_high = round(pred_qty + ci_half, 1)
 
@@ -267,8 +271,8 @@ def analyze_calendar_and_forecast(
 
 
 def evaluate_forecast_baselines(skus: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Bandingkan akurasi peramalan HMM+Kalender vs SQL SUM Mean vs 3-Month SMA pada bulan ke 4..12."""
-    models = ("SQL SUM Mean Baseline", "3-Month SMA Baseline", "HMM + Calendar Forecaster")
+    """Bandingkan akurasi peramalan Kalender vs SQL SUM Mean vs 3-Month SMA pada bulan ke 4..12."""
+    models = ("SQL SUM Mean Baseline", "3-Month SMA Baseline", "Calendar Forecaster")
     errors: Dict[str, List[float]] = {m: [] for m in models}
     abs_pct_errors: Dict[str, List[float]] = {m: [] for m in models}
     ci_covered = 0
@@ -284,18 +288,13 @@ def evaluate_forecast_baselines(skus: List[Dict[str, Any]]) -> Dict[str, Any]:
             pred_sql = float(np.mean(qtys[:t]))
             # 2. Moving Average 3 bulan terakhir tanpa faktor kalender.
             pred_sma = float(np.mean(qtys[t - 3:t]))
-            # 3. HMM + Calendar: laju per hari aktif 3 bulan terakhir x hari aktif bulan target.
-            rates_prev = [qtys[k] / days[k] for k in range(max(0, t - 3), t)]
-            pred_hmm = float(np.mean(rates_prev)) * days[t]
-
-            res_hist = [qtys[k] - float(np.mean(rates_prev)) * days[k] for k in range(t)]
-            sigma = float(np.std(res_hist, ddof=1)) if len(res_hist) > 1 else 2.0
-            sigma = max(sigma, 0.10 * pred_hmm)
-            if abs(actual - pred_hmm) <= 1.96 * sigma:
+            _, pred_calendar, half = calendar_prediction(
+                hist[:t], days[t], hist[t]["calendar_phase"])
+            if abs(actual - pred_calendar) <= half:
                 ci_covered += 1
             total_evals += 1
 
-            for m, pred in zip(models, (pred_sql, pred_sma, pred_hmm)):
+            for m, pred in zip(models, (pred_sql, pred_sma, pred_calendar)):
                 err = actual - pred
                 errors[m].append(err)
                 abs_pct_errors[m].append(abs(err) / max(actual, 1.0) * 100.0)
@@ -308,7 +307,7 @@ def evaluate_forecast_baselines(skus: List[Dict[str, Any]]) -> Dict[str, Any]:
             "mae": round(float(np.mean(np.abs(arr))), 2),
             "mape_pct": round(float(np.mean(abs_pct_errors[m])), 2),
             "ci_95_coverage_pct": round(ci_covered / max(total_evals, 1) * 100.0, 1)
-            if m == "HMM + Calendar Forecaster"
+            if m == "Calendar Forecaster"
             else 0.0,
         }
     return {"evaluated_points": total_evals, "models": metrics}
